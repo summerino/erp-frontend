@@ -11,7 +11,7 @@ import menus from './menus'
 export default {
   // product display information
   product: {
-    name: 'Sahassa ERP',
+    name: 'Demo ERP',
     version: '24.5.20'
   },
 

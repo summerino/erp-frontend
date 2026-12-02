@@ -58,7 +58,7 @@
       <v-footer app inset>
         <v-spacer></v-spacer>
         <div class="overline">
-          &copy; Sahassa. All right reserved
+          &copy; Demo. All right reserved
         </div>
       </v-footer>
     </v-main>
