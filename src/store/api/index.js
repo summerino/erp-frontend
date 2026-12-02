@@ -8,6 +8,7 @@ const state = {
   companyName: null,
   menus,
   action: [],
+  allowedActionIds: [],
   authorization: {}
 }
 
