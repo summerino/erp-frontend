@@ -277,7 +277,7 @@
               </span>
             </template>
             <template v-slot:[`item.isName`]="{ item }">
-              <span v-html="getSpaceName(item)" :class="item.isBold ? 'font-weight-black' : 'font-weight-medium'">
+              <span v-text="getSpaceName(item)" :class="item.isBold ? 'font-weight-black' : 'font-weight-medium'">
               </span>
             </template>
             <template v-slot:[`item.isNowAmountIdr`]="{ item }">
@@ -753,7 +753,7 @@ export default {
       let space = ''
       if (item.isDeep !== null) {
         for (let i = 0; i < item.isDeep; i++) {
-          space += '&nbsp;&nbsp;'
+          space += String.fromCharCode(160, 160) // two non-breaking spaces
         }
       }
       space += item.isName
