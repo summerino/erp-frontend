@@ -1,5 +1,9 @@
 <template>
   <v-app>
+    <v-system-bar v-if="demoBanner" app color="amber lighten-4" class="justify-center text-caption" role="status">
+      {{ demoBanner }}
+    </v-system-bar>
+
     <!-- Layout component -->
     <component :is="currentLayout" v-if="isRouterLoaded">
       <transition name="fade" mode="out-in">
@@ -47,6 +51,9 @@ export default {
     authLayout,
     errorLayout
   },
+  data: () => ({
+    demoBanner: process.env.VUE_APP_DEMO_BANNER
+  }),
   computed: {
     ...mapState('app', ['toast', 'loadOverlay']),
     isRouterLoaded: function () {
