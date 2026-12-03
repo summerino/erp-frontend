@@ -1,0 +1,10 @@
+// Cloudflare Workers static-assets deploy for the built Vue app (`npm run build` → dist).
+{
+  "name": "erp-frontend",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // Vue router uses history mode, so unknown paths must serve index.html.
+    "not_found_handling": "single-page-application"
+  }
+}
