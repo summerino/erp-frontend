@@ -11,7 +11,7 @@
     >
       <v-list-item-icon>
         <v-icon :small="small" :class="{ 'grey--text': menuItem.disabled }">
-          {{ menuItem.icon || 'mdi-circle-medium' }}
+          {{ icon }}
         </v-icon>
       </v-list-item-icon>
       <v-list-item-content>
@@ -33,7 +33,7 @@
 
       <template v-slot:activator>
         <v-list-item-icon v-if="!subgroup">
-          <v-icon :small="small">{{ menuItem.icon || 'mdi-circle-medium' }}</v-icon>
+          <v-icon :small="small">{{ icon }}</v-icon>
         </v-list-item-icon>
         <v-list-item-content>
           <v-list-item-title>
@@ -57,6 +57,8 @@
 | Navigation items for the NavMenu component
 |
 */
+import { menuIcon } from '@/configs/divisions'
+
 export default {
   props: {
     menuItem: {
@@ -70,6 +72,12 @@ export default {
     small: {
       type: Boolean,
       default: false
+    }
+  },
+
+  computed: {
+    icon() {
+      return menuIcon(this.menuItem)
     }
   },
 
