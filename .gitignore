@@ -343,3 +343,8 @@ yarn-error.log*
 # Bak files
 *.bak
 gmapkey.txt
+
+# env files (secrets) — see .env.example
+.env
+.env.*
+!.env.example

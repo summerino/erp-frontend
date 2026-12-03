@@ -1,7 +1,20 @@
 <template>
   <v-app>
+    <v-system-bar v-if="demoBanner" app color="amber lighten-4" class="justify-center text-caption" role="status">
+      {{ demoBanner }}
+    </v-system-bar>
+
     <!-- Layout component -->
-    <component :is="currentLayout" v-if="isRouterLoaded">
+    <!-- The free hosting tier sleeps when idle; hold the app until the API (and its DB) answer. -->
+    <v-overlay :value="!apiReady && wakingSlow" z-index="9999999" color="#0b2a4a" opacity="0.95">
+      <div class="d-flex flex-column align-center text-center px-4" role="status">
+        <dot-loader v-if="!apiOffline" color="#ffffff" size="60px" class="mb-6"></dot-loader>
+        <div v-if="apiOffline" class="text-subtitle-1">The demo server is offline right now. Please try again later.</div>
+        <div v-else class="text-subtitle-1">Waking up the demo server. This can take up to a minute.</div>
+      </div>
+    </v-overlay>
+
+    <component :is="currentLayout" v-if="isRouterLoaded && apiReady">
       <transition name="fade" mode="out-in">
         <router-view />
       </transition>
@@ -46,6 +59,33 @@ export default {
     simpleLayout,
     authLayout,
     errorLayout
+  },
+  data: () => ({
+    demoBanner: process.env.VUE_APP_DEMO_BANNER,
+    apiReady: false,
+    wakingSlow: false,
+    apiOffline: false
+  }),
+  async created() {
+    const slowTimer = setTimeout(() => { this.wakingSlow = true }, 1000)
+    const giveUpAt = Date.now() + (3 * 60 * 1000)
+
+    while (Date.now() < giveUpAt) {
+      try {
+        const res = await fetch(`${process.env.VUE_APP_API_BASE_URL}/health`, { signal: AbortSignal.timeout(20000) })
+
+        if (res.ok) {
+          clearTimeout(slowTimer)
+          this.apiReady = true
+
+          return
+        }
+      } catch (e) {
+        // still starting; retry below
+      }
+      await new Promise((resolve) => setTimeout(resolve, 3000))
+    }
+    this.apiOffline = true
   },
   computed: {
     ...mapState('app', ['toast', 'loadOverlay']),

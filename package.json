@@ -1,17 +1,18 @@
 {
-  "name": "sahassa-erp",
-  "version": "24.5.20",
+  "name": "demo-erp",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "serve": "vue-cli-service serve",
-    "build": "set NODE_OPTIONS=--openssl-legacy-provider && vue-cli-service build",
+    "build": "vue-cli-service build",
     "lint": "vue-cli-service lint",
-    "dev": "set NODE_OPTIONS=--openssl-legacy-provider && npm run serve"
+    "dev": "vue-cli-service serve"
   },
   "dependencies": {
     "@boldreports/javascript-reporting-controls": "^6.1.36",
     "animate.css": "^4.1.1",
     "axios": "^1.7.0",
+    "chart.js": "3.9.1",
     "date-fns": "^2.30.0",
     "exceljs": "^4.4.0",
     "file-saver": "^2.0.5",

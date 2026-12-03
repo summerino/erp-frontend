@@ -45,8 +45,7 @@ module.exports = {
 
   // https://cli.vuejs.org/config/#transpiledependencies
   transpileDependencies: [
-    'vue-echarts',
-    'resize-detector',
+    'chart.js',
     'vuetify'
   ]
 }

@@ -98,7 +98,7 @@
           </v-tooltip>
         </template>
         <template v-slot:[`item.name`]="{ item }">
-          <span v-html="getSpaceName(item)" :class="item.isParent ? 'font-weight-black' : 'font-weight-medium'">
+          <span v-text="getSpaceName(item)" :class="item.isParent ? 'font-weight-black' : 'font-weight-medium'">
           </span>
         </template>
       </v-data-table>
@@ -673,7 +673,7 @@ export default {
       let space = ''
       if (item.deep !== null) {
         for (let i = 0; i < item.deep; i++) {
-          space += '&nbsp;&nbsp;'
+          space += String.fromCharCode(160, 160) // two non-breaking spaces
         }
       }
       space += item.name

@@ -11,8 +11,8 @@ import menus from './menus'
 export default {
   // product display information
   product: {
-    name: 'Sahassa ERP',
-    version: '24.5.20'
+    name: 'Demo ERP',
+    version: 'v1.0'
   },
 
   // google maps
