@@ -190,7 +190,7 @@ A green house on warm paper, with vermilion held back for alarm and gold for the
 
 ## Layout
 
-A 248px green rail on the left that the top-bar menu button collapses to 72px (marks and icons only, expanding on hover; remembered per browser), a temporary drawer below 1264px, a 64px white top bar ruled 2px green, and content padded 24px 28px (16px 12px under 600px).
+A 248px green rail on the left that the top-bar menu button collapses to 72px (marks and icons only, expanding on hover; remembered per browser), a temporary drawer below 1264px, a 64px white top bar ruled 2px green, and content padded 24px 28px (16px 12px under 600px). Every mark and icon sits 36px from the rail edge in both widths, so nothing re-centres while the rail, top bar and page padding move together (240ms, cubic-bezier(0.2, 0.8, 0.2, 1), off under reduced motion); labels fade. Submenu kinds keep one icon each across modules: Data Master `mdi-database-outline`, Transaksi `mdi-file-document-edit-outline`, Laporan `mdi-chart-box-outline`, Utilitas `mdi-cog-outline` (`menuIcon` in `src/configs/divisions.js`).
 
 Each page opens with a head: a square division mark beside the title and a 13px period or context line, closed by a 1px rule. Below it, a 12-column grid with 20px gaps (12px on phones): four KPI tiles at 3 columns each (6 below 1264px, 12 below 600px), then wide 8-column and narrow 4-column panels (both full width below 960px). List and form pages use Vuetify cards on the same ground.
 
