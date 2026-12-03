@@ -12,7 +12,7 @@ export default {
   // product display information
   product: {
     name: 'Demo ERP',
-    version: '24.5.20'
+    version: 'v1.0'
   },
 
   // google maps

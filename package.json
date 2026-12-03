@@ -1,6 +1,6 @@
 {
   "name": "demo-erp",
-  "version": "24.5.20",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "serve": "vue-cli-service serve",
