@@ -1,16 +1,16 @@
 <template>
   <v-app>
-    <v-system-bar v-if="demoBanner" app color="amber lighten-4" class="justify-center text-caption" role="status">
+    <v-system-bar v-if="demoBanner" app color="#F6EEC8" class="laras-demo justify-center text-caption" role="status">
       {{ demoBanner }}
     </v-system-bar>
 
     <!-- Layout component -->
     <!-- The free hosting tier sleeps when idle; hold the app until the API (and its DB) answer. -->
-    <v-overlay :value="!apiReady && wakingSlow" z-index="9999999" color="#0b2a4a" opacity="0.95">
+    <v-overlay :value="!apiReady && wakingSlow" z-index="9999999" color="#0E4D3A" opacity="1">
       <div class="d-flex flex-column align-center text-center px-4" role="status">
-        <dot-loader v-if="!apiOffline" color="#ffffff" size="60px" class="mb-6"></dot-loader>
-        <div v-if="apiOffline" class="text-subtitle-1">The demo server is offline right now. Please try again later.</div>
-        <div v-else class="text-subtitle-1">Waking up the demo server. This can take up to a minute.</div>
+        <laras-mark :size="64" :tuning="!apiOffline" class="mb-6" />
+        <div v-if="apiOffline" class="text-subtitle-1">Server demo sedang tidak tersedia. Coba lagi nanti.</div>
+        <div v-else class="text-subtitle-1">Menyalakan server demo. Ini bisa memakan waktu hingga satu menit.</div>
       </div>
     </v-overlay>
 
@@ -26,17 +26,17 @@
       <v-btn v-if="toast.timeout === 0" color="white" text @click="toast.show = false">{{ $t('common.close') }}</v-btn>
     </v-snackbar>
 
-    <v-overlay :value="loadOverlay" z-index="9999999">
-      <dot-loader color="#0051a2" size="80px"></dot-loader>
+    <v-overlay :value="loadOverlay" z-index="9999999" color="#15201B" opacity="0.4">
+      <laras-mark :size="56" tuning />
     </v-overlay>
   </v-app>
 </template>
 
 <script>
 import { mapState } from 'vuex'
-import DotLoader from 'vue-spinner/src/DotLoader'
 
 import config from './configs'
+import LarasMark from './components/brand/LarasMark'
 
 // Layouts
 import defaultLayout from './layouts/DefaultLayout'
@@ -54,7 +54,7 @@ import errorLayout from './layouts/ErrorLayout'
 */
 export default {
   components: {
-    DotLoader,
+    LarasMark,
     defaultLayout,
     simpleLayout,
     authLayout,
@@ -116,6 +116,12 @@ export default {
 </script>
 
 <style scoped>
+.laras-demo.v-system-bar {
+  color: #6E5810;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
 /**
  * Transition animation between pages
  */

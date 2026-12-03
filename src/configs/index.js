@@ -11,7 +11,8 @@ import menus from './menus'
 export default {
   // product display information
   product: {
-    name: 'Demo ERP',
+    name: 'Laras',
+    tagline: 'Selaras · ERP Distribusi',
     version: 'v1.0'
   },
 

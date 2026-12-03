@@ -1,7 +1,7 @@
 <template>
   <div class="w-full">
     <v-card v-if="main">
-      <v-card-title class="indigo--text text--lighten-2 pb-1">
+      <v-card-title class="laras-title pb-1">
         <v-row dense>
           <v-col cols="12" md="2">
             Currency
@@ -24,7 +24,7 @@
                   v-bind="attrs"
                   v-on="on"
                   v-shortkey="['ctrl', 'alt', 'n']"
-                  color="green darken-1"
+                  color="primary"
                   class="font-weight-regular"
                   dark
                   small
@@ -63,7 +63,7 @@
                 v-on="on"
                 icon
                 small
-                color="orange lighten-1"
+                color="secondary"
                 @click="edit(item)"
               >
                 <v-icon small>mdi-pencil</v-icon>
@@ -78,7 +78,7 @@
                 v-on="on"
                 icon
                 small
-                color="red"
+                color="error"
                 @click="remove(item)"
               >
                 <v-icon small>mdi-close-thick</v-icon>
@@ -90,7 +90,7 @@
                 v-on="on"
                 icon
                 small
-                color="green"
+                color="success"
                 @click="reactivate(item)"
               >
                 <v-icon small>mdi-check</v-icon>
@@ -101,14 +101,14 @@
           </v-tooltip>
         </template>
         <template v-slot:[`item.isActive`]="{ item }">
-          <v-icon v-if="item.isActive" color="green">mdi-toggle-switch-outline</v-icon>
-          <v-icon v-else color="red">mdi-toggle-switch-off-outline</v-icon>
+          <v-icon v-if="item.isActive" color="success">mdi-toggle-switch-outline</v-icon>
+          <v-icon v-else color="error">mdi-toggle-switch-off-outline</v-icon>
         </template>
       </v-data-table>
     </v-card>
 
     <v-card v-else>
-      <v-card-title class="indigo--text text--lighten-2 pb-1">
+      <v-card-title class="laras-title pb-1">
         <v-row dense>
           <v-col cols="12" md="4">
             <span>Currency {{ data.action | capitalize }}</span>
@@ -126,7 +126,7 @@
                   v-bind="attrs"
                   v-on="on"
                   v-shortkey="['ctrl', 's']"
-                  color="blue darken-2"
+                  color="primary"
                   class="font-weight-regular"
                   :disabled="!isActive"
                   dark

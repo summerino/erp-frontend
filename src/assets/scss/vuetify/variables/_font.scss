@@ -1,4 +1,4 @@
-$body-font-family: 'Quicksand', sans-serif;
+$body-font-family: 'Archivo', 'Segoe UI', Arial, sans-serif;
 $font-size-root: 15px;
 $line-height-root: 1.5;
 
@@ -7,8 +7,8 @@ $font-weights: (
   'light': 300,
   'regular': 400,
   'medium': 500,
-  'bold': 600,
-  'black': 700
+  'bold': 700,
+  'black': 800
 );
 
 $heading-font-family: $body-font-family;
@@ -36,9 +36,9 @@ $headings: (
     'font-family': $body-font-family
   ),
   'overline': (
-    'size': .625rem,
-    'weight': 400,
-    'letter-spacing': .1666666667em,
+    'size': .6875rem,
+    'weight': 700,
+    'letter-spacing': .12em,
     'line-height': 1rem,
     'font-family': $body-font-family
   )

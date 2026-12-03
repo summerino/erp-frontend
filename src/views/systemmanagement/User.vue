@@ -1,7 +1,7 @@
 <template>
   <div class="w-full">
     <v-card v-if="main">
-      <v-card-title class="indigo--text text--lighten-2 pb-1">
+      <v-card-title class="laras-title pb-1">
         <v-row dense>
           <v-col cols="12" md="2">
             Pengguna
@@ -33,7 +33,7 @@
                   v-bind="attrs"
                   v-on="on"
                   v-shortkey="['ctrl', 'alt', 'n']"
-                  color="green darken-1"
+                  color="primary"
                   class="font-weight-regular"
                   dark
                   small
@@ -73,7 +73,7 @@
                 v-on="on"
                 icon
                 small
-                color="orange lighten-1"
+                color="secondary"
                 @click="edit(item)"
               >
                 <v-icon small>mdi-pencil</v-icon>
@@ -88,7 +88,7 @@
                 v-on="on"
                 icon
                 small
-                color="red"
+                color="error"
                 @click="remove(item)"
                 :disabled="!auth.allowDelete"
               >
@@ -101,7 +101,7 @@
                 v-on="on"
                 icon
                 small
-                color="green"
+                color="success"
                 @click="reactivate(item)"
               >
                 <v-icon small>mdi-check</v-icon>
@@ -117,7 +117,7 @@
               <v-icon 
                 v-bind="attrs" 
                 v-on="on" 
-                :color="item.isActive === true ? 'green' : 'red'"
+                :color="item.isActive === true ? 'success' : 'error'"
               >
                 {{ item.isActive === true ? 'mdi-toggle-switch-outline' : 'mdi-toggle-switch-off-outline' }}
               </v-icon>
@@ -131,7 +131,7 @@
     </v-card>
 
     <v-card v-else>
-      <v-card-title class="indigo--text text--lighten-2 pb-1">
+      <v-card-title class="laras-title pb-1">
         <v-row dense>
           <v-col cols="12" md="4">
             <span>{{ data.action === 'add' ? 'Tambah' : 'Ubah' }} Pengguna</span>
@@ -149,7 +149,7 @@
                   v-bind="attrs"
                   v-on="on"
                   v-shortkey="['ctrl', 's']"
-                  color="blue darken-2"
+                  color="primary"
                   class="font-weight-regular"
                   dark
                   small

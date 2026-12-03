@@ -9,7 +9,7 @@
   >
     <v-card :style="{ background: $vuetify.theme.themes[theme].surface }">
       <v-toolbar
-        color="deep-purple darken-1"
+        color="primary"
         max-height="64"
         dark
       >

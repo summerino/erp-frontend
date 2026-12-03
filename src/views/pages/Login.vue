@@ -1,63 +1,60 @@
 <template>
-  <div>
-    <v-card class="text-center pa-1">
-      <v-card-title class="justify-center display-1 mb-2">Welcome</v-card-title>
-      <v-card-subtitle>Sign in to your account</v-card-subtitle>
+  <section class="laras-login">
+    <h1 class="laras-login__title">Masuk</h1>
+    <p class="laras-login__sub">Gunakan akun perusahaan Anda untuk membuka Laras.</p>
 
-      <!-- sign in form -->
-      <v-card-text>
-        <v-form ref="form" v-model="isFormValid" lazy-validation>
-          <v-alert
-            v-if="errorProvider"
-            dense
-            dismissible
-            tile
-            border="left"
-            color="red"
-            close-icon="mdi-close"
-            type="error"
-            class="text-left text-body-2"
-          >{{ errorProviderMessages }}</v-alert>
+    <v-form ref="form" v-model="isFormValid" lazy-validation @submit.prevent="submit">
+      <v-alert
+        v-if="errorProvider"
+        dense
+        dismissible
+        tile
+        text
+        color="error"
+        close-icon="mdi-close"
+        type="error"
+        class="text-body-2"
+      >{{ errorProviderMessages }}</v-alert>
 
-          <v-text-field
-            v-model="username"
-            :rules="[rules.required]"
-            :validate-on-blur="false"
-            :error="error"
-            label="Username"
-            name="username"
-            outlined
-            @keyup.enter="submit"
-            @change="resetErrors"
-          ></v-text-field>
+      <v-text-field
+        v-model="username"
+        :rules="[rules.required]"
+        :validate-on-blur="false"
+        :error="error"
+        label="Nama pengguna"
+        name="username"
+        autocomplete="username"
+        outlined
+        @change="resetErrors"
+      ></v-text-field>
 
-          <v-text-field
-            v-model="password"
-            :append-icon="showPassword ? 'mdi-eye' : 'mdi-eye-off'"
-            :rules="[rules.required]"
-            :type="showPassword ? 'text' : 'password'"
-            :error="error"
-            :error-messages="errorMessages"
-            label="Password"
-            name="password"
-            outlined
-            @change="resetErrors"
-            @keyup.enter="submit"
-            @click:append="showPassword = !showPassword"
-          ></v-text-field>
+      <v-text-field
+        v-model="password"
+        :append-icon="showPassword ? 'mdi-eye' : 'mdi-eye-off'"
+        :rules="[rules.required]"
+        :type="showPassword ? 'text' : 'password'"
+        :error="error"
+        :error-messages="errorMessages"
+        label="Kata sandi"
+        name="password"
+        autocomplete="current-password"
+        outlined
+        @change="resetErrors"
+        @click:append="showPassword = !showPassword"
+      ></v-text-field>
 
-          <v-btn
-            :loading="isLoading"
-            :disabled="isLoading"
-            block
-            x-large
-            color="primary"
-            @click="submit"
-          >Sign In</v-btn>
-        </v-form>
-      </v-card-text>
-    </v-card>
-  </div>
+      <v-btn
+        :loading="isLoading"
+        :disabled="isLoading"
+        type="submit"
+        block
+        x-large
+        depressed
+        tile
+        color="primary"
+      >Masuk</v-btn>
+    </v-form>
+  </section>
 </template>
 
 <script>
@@ -84,7 +81,7 @@ export default {
 
       // input rules
       rules: {
-        required: (value) => (value && Boolean(value)) || 'Required'
+        required: (value) => (value && Boolean(value)) || 'Wajib diisi'
       }
     }
   },
@@ -103,7 +100,7 @@ export default {
         .catch(error => {
           this.isLoading = false
           this.errorProvider = true
-          this.errorProviderMessages = error.message || 'An error occured.'
+          this.errorProviderMessages = error.message || 'Terjadi kesalahan. Coba lagi.'
         })
     },
     resetErrors() {
@@ -116,3 +113,30 @@ export default {
   }
 }
 </script>
+
+<style scoped>
+.laras-login {
+  padding: 32px;
+  background: #fff;
+  border-top: 4px solid #0E4D3A;
+}
+
+.laras-login__title {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #15201B;
+}
+
+.laras-login__sub {
+  margin: 6px 0 24px !important;
+  font-size: 13px;
+  color: #4A5A52;
+}
+
+@media (max-width: 599px) {
+  .laras-login {
+    padding: 24px 20px;
+  }
+}
+</style>

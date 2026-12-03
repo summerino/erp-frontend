@@ -1,7 +1,7 @@
 <template>
   <div class="w-full">
     <v-card v-if="main">
-      <v-card-title class="indigo--text text--lighten-2 pb-1">
+      <v-card-title class="laras-title pb-1">
         <v-row dense>
           <v-col cols="12" md="2">
             Profil Perusahaan
@@ -50,7 +50,7 @@
                 v-on="on"
                 icon
                 small
-                color="orange lighten-1"
+                color="secondary"
                 @click="edit(item)"
               >
                 <v-icon small>mdi-pencil</v-icon>
@@ -63,7 +63,7 @@
     </v-card>
 
     <v-card v-else>
-      <v-card-title class="indigo--text text--lighten-2 pb-1">
+      <v-card-title class="laras-title pb-1">
         <v-row dense>
           <v-col cols="12" md="4">
             <span>Ubah Profil Perusahaan</span>
@@ -81,7 +81,7 @@
                   v-bind="attrs"
                   v-on="on"
                   v-shortkey="['ctrl', 'enter']"
-                  color="blue darken-2"
+                  color="primary"
                   class="font-weight-regular"
                   :disabled="(data.action === 'edit' && !auth.allowUpdate)"
                   dark

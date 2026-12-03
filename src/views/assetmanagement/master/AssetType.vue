@@ -1,7 +1,7 @@
 <template>
   <div class="w-full">
     <v-card v-if="main">
-      <v-card-title class="indigo--text text--lighten-2 pb-1">
+      <v-card-title class="laras-title pb-1">
         <v-row dense>
           <v-col cols="12" md="2">
             Tipe Aktiva
@@ -32,7 +32,7 @@
                   v-bind="attrs"
                   v-on="on"
                   v-shortkey="['ctrl', 'alt', 'n']"
-                  color="green darken-1"
+                  color="primary"
                   class="font-weight-regular"
                   dark
                   small
@@ -72,7 +72,7 @@
                 v-on="on"
                 icon
                 small
-                color="orange lighten-1"
+                color="secondary"
                 @click="edit(item)"
               >
                 <v-icon small>mdi-pencil</v-icon>
@@ -87,7 +87,7 @@
                 v-on="on"
                 icon
                 small
-                color="red"
+                color="error"
                 @click="remove(item)"
                 :disabled="!auth.allowDelete"
               >
@@ -103,13 +103,13 @@
               <v-icon 
                 v-bind="attrs" 
                 v-on="on" 
-                color="green">mdi-toggle-switch-outline</v-icon>
+                color="success">mdi-toggle-switch-outline</v-icon>
             </template>
             <template v-else v-slot:activator="{ on, attrs }">
               <v-icon
                 v-bind="attrs" 
                 v-on="on"
-                color="red">mdi-toggle-switch-off-outline</v-icon>
+                color="error">mdi-toggle-switch-off-outline</v-icon>
             </template>
             <span v-if="item.isActive === true" class="text-caption">Active</span>
             <span v-else class="text-caption">Inactive</span>
@@ -119,7 +119,7 @@
     </v-card>
 
     <v-card v-else>
-      <v-card-title class="indigo--text text--lighten-2 pb-1">
+      <v-card-title class="laras-title pb-1">
         <v-row dense>
           <v-col cols="12" md="4">
             <span>{{ data.action === 'add' ? 'Tambah' : 'Ubah' | capitalize }} Tipe Aktiva</span>
@@ -137,7 +137,7 @@
                   v-bind="attrs"
                   v-on="on"
                   v-shortkey="['ctrl', 's']"
-                  color="blue darken-2"
+                  color="primary"
                   class="font-weight-regular"
                   dark
                   small

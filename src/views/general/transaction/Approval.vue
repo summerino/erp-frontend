@@ -1,7 +1,7 @@
 <template>
   <div class="w-full">
     <v-card>
-      <v-card-title class="indigo--text text--lighten-2 pb-1">
+      <v-card-title class="laras-title pb-1">
         <v-row no-gutters>
           <v-col cols="12" md="2">
             Persetujuan
@@ -23,7 +23,7 @@
                   <v-btn
                     v-bind="attrs"
                     v-on="on"
-                    color="blue darken-2 ml-1"
+                    color="primary ml-1"
                     class="font-weight-regular"
                     dark
                     small
@@ -54,7 +54,7 @@
                   v-bind="attrs"
                   v-on="on"
                   v-shortkey="['ctrl', 'alt', 'n']"
-                  color="green darken-1"
+                  color="primary"
                   class="font-weight-regular"
                   dark
                   small

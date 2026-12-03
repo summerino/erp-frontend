@@ -1,7 +1,7 @@
 <template>
   <div class="w-full">
     <v-card>
-      <v-card-title class="indigo--text text--lighten-2 pb-1">
+      <v-card-title class="laras-title pb-1">
         <v-row dense>
           <v-col cols="12" md="8">
             Posting Jurnal
@@ -56,7 +56,7 @@
                       v-on="on"
                       v-shortkey="['ctrl', 'alt', 'p']"
                       :disabled="disableControl || !auth.allowPost"
-                      color="green darken-1"
+                      color="primary"
                       class="font-weight-regular"
                       dark
                       small
@@ -77,7 +77,7 @@
               <v-col cols="12">
                 <v-progress-linear
                   :value="this.postingState.percent"
-                  color="red lighten-2"
+                  color="error"
                   height="20"
                   stream
                   readonly
@@ -89,7 +89,7 @@
         </v-form>
       </v-card-text>
       <v-divider></v-divider>
-      <v-card-title class="indigo--text text--lighten-2 pt-1">
+      <v-card-title class="laras-title pt-1">
         <v-row no-gutters>
           <v-col cols="12" md="12">
             Sejarah Posting
@@ -116,7 +116,7 @@
                 <v-icon 
                   v-bind="attrs" 
                   v-on="on" 
-                  :color="item.isPosted === true ? 'green' : 'red'"
+                  :color="item.isPosted === true ? 'success' : 'error'"
                 >
                   {{ item.isPosted === true ? 'mdi-toggle-switch-outline' : 'mdi-toggle-switch-off-outline' }}
                 </v-icon>

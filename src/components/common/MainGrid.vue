@@ -60,7 +60,7 @@
           <v-btn
             v-on="on"
             @click="edit(item[grid.primaryKey])"
-            color="orange lighten-1"
+            color="secondary"
             icon
             small
           >
@@ -75,7 +75,7 @@
             v-on="on"
             icon
             small
-            color="red"
+            color="error"
             @click="remove(`${item[grid.primaryKey]}`)"
           >
             <v-icon small>mdi-close-thick</v-icon>

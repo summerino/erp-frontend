@@ -9,7 +9,7 @@
   >
     <v-card>
       <v-toolbar
-        color="indigo darken-1"
+        color="primary"
         max-height="64"
         dark
       >
@@ -42,7 +42,7 @@
                         v-on="on"
                         v-shortkey="['ctrl', 'i']"
                         :disabled="checkAll"
-                        class="blue--text"
+                        class="primary--text"
                         small
                         tile
                         @click="addItem"
@@ -74,7 +74,7 @@
                           v-bind="attrs"
                           v-on="on"
                           :disabled="checkAll"
-                          color="red"
+                          color="error"
                           icon
                           small
                           @click="removeItem(item)"
@@ -155,7 +155,7 @@
                   <v-col cols="12">
                     <v-card-actions class="justify-end pb-2 pr-2">
                       <v-btn
-                        color="green"
+                        color="success"
                         class="font-weight-regular"
                         dark
                         small

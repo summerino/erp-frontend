@@ -1,7 +1,7 @@
 <template>
   <div class="w-full">
     <v-card>
-      <v-card-title class="indigo--text text--lighten-2 pb-1">
+      <v-card-title class="laras-title pb-1">
         <v-row dense>
           <v-col cols="12" md="2">
             Target Penjual
@@ -23,7 +23,7 @@
                   v-bind="attrs"
                   v-on="on"
                   v-shortkey="['ctrl', 'alt', 'n']"
-                  color="green darken-1"
+                  color="primary"
                   class="font-weight-regular"
                   dark
                   small
@@ -61,7 +61,7 @@
               <v-btn
                 v-bind="attrs"
                 v-on="on"
-                color="orange lighten-1"
+                color="secondary"
                 icon
                 small
                 @click="edit(item)"
@@ -77,7 +77,7 @@
                 v-bind="attrs"
                 v-on="on"
                 :disabled="item.mark.toUpperCase() !== 'A' || !auth.allowVoid"
-                color="red"
+                color="error"
                 icon
                 small
                 @click="remove(item)"
@@ -93,7 +93,7 @@
                 v-bind="attrs"
                 v-on="on"
                 :disabled="item.mark.toUpperCase() !== 'A' || !auth.allowClone"
-                color="green"
+                color="success"
                 icon
                 small
                 @click="clone(item)"
@@ -116,7 +116,7 @@
               <v-chip
                 v-bind="attrs"
                 v-on="on"
-                :color="item.mark.toUpperCase() === 'V' ? 'error' : 'green'"
+                :color="item.mark.toUpperCase() === 'V' ? 'error' : 'success'"
                 class="px-1"
                 dark
                 small
@@ -385,7 +385,7 @@
                                     v-on="on"
                                     v-shortkey="['ctrl', 'k']"
                                     :disabled="isVoid || (data.action === 'add' && !auth.allowCreate) || (data.action === 'edit' && !auth.allowUpdate)"
-                                    class="blue--text"
+                                    class="primary--text"
                                     small
                                     tile
                                     @click="addSubject"
@@ -417,7 +417,7 @@
                                       v-bind="attrs"
                                       v-on="on"
                                       :disabled="isVoid || (data.action === 'add' && !auth.allowCreate) || (data.action === 'edit' && !auth.allowUpdate)"
-                                      color="red"
+                                      color="error"
                                       icon
                                       small
                                       @click="removeSubject(item)"
@@ -464,7 +464,7 @@
                                     v-on="on"
                                     v-shortkey="['ctrl', 'i']"
                                     :disabled="isVoid || (data.action === 'add' && !auth.allowCreate) || (data.action === 'edit' && !auth.allowUpdate)"
-                                    class="blue--text"
+                                    class="primary--text"
                                     small
                                     tile
                                     @click="addDetail"
@@ -496,7 +496,7 @@
                                       v-bind="attrs"
                                       v-on="on"
                                       :disabled="isVoid || (data.action === 'add' && !auth.allowCreate) || (data.action === 'edit' && !auth.allowUpdate)"
-                                      color="red"
+                                      color="error"
                                       icon
                                       small
                                       @click="removeItem(item)"

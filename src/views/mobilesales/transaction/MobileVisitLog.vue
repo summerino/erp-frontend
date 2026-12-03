@@ -1,7 +1,7 @@
 <template>
   <div class="w-full">
     <v-card>
-      <v-card-title class="indigo--text text--lighten-2 pb-1">
+      <v-card-title class="laras-title pb-1">
         <v-row no-gutters>
           <v-col cols="12" md="3">
             Log Kunjungan
@@ -23,7 +23,7 @@
                   <v-btn
                     v-bind="attrs"
                     v-on="on"
-                    color="blue darken-2 ml-1"
+                    color="primary ml-1"
                     class="font-weight-regular"
                     dark
                     small
@@ -55,7 +55,7 @@
                   v-on="on"
                   v-shortkey="['ctrl', 'alt', 's']"
                   :disabled="selected.length === 0 || !auth.allowApprove"
-                  color="green darken-1"
+                  color="primary"
                   class="font-weight-regular"
                   dark
                   small
@@ -75,7 +75,7 @@
                   v-on="on"
                   v-shortkey="['ctrl', 'alt', 't']"
                   :disabled="selected.length === 0 || !auth.allowReject"
-                  color="red darken-1"
+                  color="error"
                   class="font-weight-regular ml-1"
                   dark
                   small
@@ -116,7 +116,7 @@
               <v-btn
                 v-bind="attrs"
                 v-on="on"
-                color="orange lighten-1"
+                color="secondary"
                 icon
                 small
                 @click="edit(item)"
@@ -163,7 +163,7 @@
         </template>
         <template v-slot:[`item.image`]="{ item }">
           <span v-if="item.image != null || item.image != undefined">
-            <v-btn small color="blue darken-1" dark @click="showImage(item.image)">
+            <v-btn small color="primary" dark @click="showImage(item.image)">
               Tampilkan gambar 
             </v-btn>
           </span>
@@ -177,7 +177,7 @@
               <v-chip
                 v-bind="attrs"
                 v-on="on"
-                :color="item.mark.toUpperCase() === 'REJ' ? 'error' : 'green'"
+                :color="item.mark.toUpperCase() === 'REJ' ? 'error' : 'success'"
                 class="px-1"
                 dark
                 small
@@ -458,7 +458,7 @@
                       <v-row dense>
                         <v-col cols="12">
                           <span>
-                            <v-btn color="blue darken-1" dark @click="showImage(data.image)">
+                            <v-btn color="primary" dark @click="showImage(data.image)">
                               Tampilkan gambar 
                             </v-btn>
                           </span>

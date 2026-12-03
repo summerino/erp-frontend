@@ -8,7 +8,7 @@
   >
     <v-card>
       <v-toolbar
-        color="indigo darken-1"
+        color="primary"
         dark
         dense
       >
@@ -103,7 +103,7 @@
 
       <v-card-actions class="justify-end pb-2 pr-2">
         <v-btn
-          color="red darken-2"
+          color="error"
           class="font-weight-regular"
           dark
           small

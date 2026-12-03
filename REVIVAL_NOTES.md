@@ -116,7 +116,7 @@ Running log of decisions, problems and fixes. Copied into both repos; server nam
 | Container App env | `Demo__Username` | `demo@erp.dev` |
 | Container App env | `Cors__AllowedOrigins` | the Cloudflare Pages URL |
 | Cloudflare Pages build env | `VUE_APP_API_BASE_URL` | the Container App URL |
-| Cloudflare Pages build env | `VUE_APP_DEMO_BANNER` | `Demo — data resets daily` |
+| Cloudflare Pages build env | `VUE_APP_DEMO_BANNER` | `Demo — data diatur ulang setiap hari` (owner to update in Cloudflare; was `Demo — data resets daily`) |
 | GitHub secret (api repo) | `AZURE_CREDENTIALS`, `TENANT_DB_PASSWORD`, `DEMO_PASSWORD` | service principal JSON, SQL admin password, demo password |
 | GitHub variable (api repo) | `AZURE_RESOURCE_GROUP`, `AZURE_CONTAINERAPP`, `AZURE_SQL_SERVER`, `AZURE_SQL_USER`, `API_URL`, `DEMO_USERNAME` | names and URLs |
 
@@ -155,3 +155,19 @@ First deploy run passed. `/health` returns ok, migrations ran, and the seed load
 - **Dashboard.** The home page was an empty placeholder. New `GET /dashboard` returns approved, non-void invoice totals for the last 3 months (the span of the demo seed): sales and purchases by month, top 5 customers, receivables split into paid, not yet due and overdue, and the active customer count. The page draws them with Chart.js 3.9.1 (transpiled for webpack 4). Verified locally and on the hosted API.
 - Receivables show nothing paid, because the demo seed has no customer payments (see Known leftovers).
 - **Admin guarded too.** On the demo (when `Demo__Username` is set), the write guard now also covers `admin`: deletes, closing, password changes, and writes to users, roles, settings and report templates return 403. Verified on the hosted API; reads and normal creates still work. Local installs without demo mode keep a full admin.
+
+## 2026-12-03 — Laras identity (frontend PR `rebrand-laras`)
+
+- **Name: Laras**, from *selaras* ("in tune") and the gamelan tuning *laras*. Tagline "Selaras · ERP Distribusi". Replaces the "Demo ERP" placeholder.
+- **Direction:** a 1970s state-enterprise identity manual. Chosen from five sketches on an Impeccable decision page (`.impeccable/mocks/decision/`); the direction contract is in `.impeccable/surfaces/`, the resulting system in `DESIGN.md`.
+- **Tokens:** green #0E4D3A (primary), ground #F4F3EF, white sheets, ink #15201B, muted ink #4A5A52 (secondary), vermilion only for overdue and errors (#B53A22 text, #D9462B marks), gold #C9A227 for the second data series. Every theme colour that carries white text is 4.5:1 or better. Radius 0, no card shadows; cards carry a 4px green top rule.
+- **Type:** Archivo, self-hosted (`public/fonts/`, one variable file per subset) instead of Quicksand from Google Fonts. Tabular figures everywhere; five sizes (11/13/15/20/30).
+- **Shell:** green rail with the Laras mark and a square two-letter division mark per module (`src/configs/divisions.js`); the current module's mark is lit. The top bar shows the module mark, a breadcrumb built from the menu, the company and an initials avatar. Sign-in page has a green brand panel and Indonesian copy. The "waking up" and loading overlays use the mark's three bars as the one animation (still under reduced motion).
+- **Dashboard** rebuilt in Indonesian: KPI tiles (overdue in vermilion), green/gold monthly chart, the approval queue (oldest first, days waiting, vermilion from 7 days), receivables and top customers.
+- **Codemods** (rerunnable, in the session scratchpad): stock Material colours in ~160 views mapped to theme roles (save/new/search and dialog bars to primary, edit/print to secondary, delete/cancel to error, active toggles to success); 11 money columns that were left-aligned are now right-aligned.
+- **Problem:** the working tree had CRLF line endings while the repo stores LF, so touched files showed as full rewrites. Fix: normalised touched files back to LF.
+- **Problem:** the local API container was an older build (6 months, different field names). Fix: rebuilt it from current source; the deployed API already matched.
+- **Problem:** the mark's off-white tile vanished on the light sign-in page and read as a hamburger icon. Fix: the mark now has a green frame, like the favicon.
+- **Finish review** asked for eight fixes; all applied (marks stronger and lit, money right-aligned, KPI notes use the 3-month average instead of "this month Rp 0", sign-in clears the demo bar, radius 0, five type sizes, Indonesian banner, breadcrumb dedupe).
+- **To do by the owner:** set the Cloudflare build variable `VUE_APP_DEMO_BANNER` to `Demo — data diatur ulang setiap hari` so the live banner is Indonesian.
+- Lint and `npm run build` pass. The build's warnings are Dart Sass deprecation notices from Vuetify 2's own SCSS.

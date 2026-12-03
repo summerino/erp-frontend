@@ -342,7 +342,7 @@
                       </v-data-table>
                       <v-card-text>
                         <span >
-                          <span class="red--text">Note: Promo akan dihitung ulang ketika transaksi disimpan dengan syarat dan ketentuan promo yang berlaku.</span>
+                          <span class="error--text">Note: Promo akan dihitung ulang ketika transaksi disimpan dengan syarat dan ketentuan promo yang berlaku.</span>
                         </span>
                       </v-card-text>
                     </v-tab-item>
@@ -481,7 +481,7 @@
                     <v-tab key="bonus"><v-badge
                       :content="gridBonus.data.length"
                       :value="gridBonus.data.length"
-                      color="red"
+                      color="error"
                     >
                     Bonus
                     </v-badge>
@@ -504,7 +504,7 @@
                                 v-on="on"
                                 v-shortkey="['ctrl', 'i']"
                                 :disabled="isVoid || hasRelatedTrans || (data.action === 'add' && !auth.allowCreate) || (data.action === 'edit' && !auth.allowUpdate) || isOverLimit"
-                                class="blue--text"
+                                class="primary--text"
                                 small
                                 tile
                                 @click="addItem"
@@ -536,7 +536,7 @@
                                   v-bind="attrs"
                                   v-on="on"
                                   :disabled="isVoid || hasRelatedTrans || (data.action === 'add' && !auth.allowCreate) || (data.action === 'edit' && !auth.allowUpdate) || isOverLimit"
-                                  color="red"
+                                  color="error"
                                   icon
                                   small
                                   @click="removeItem(item)"
@@ -692,7 +692,7 @@
                                 v-on="on"
                                 v-shortkey="['ctrl', 'm']"
                                 :disabled="isVoid || hasRelatedTrans || (data.action === 'add' && !auth.allowCreate) || (data.action === 'edit' && !auth.allowUpdate) || isOverLimit"
-                                class="blue--text"
+                                class="primary--text"
                                 small
                                 tile
                                 @click="addMemo"
@@ -723,7 +723,7 @@
                               <v-btn
                                 v-bind="attrs"
                                 v-on="on"
-                                color="red"
+                                color="error"
                                 icon
                                 small
                                 @click="removeMemo(item)"

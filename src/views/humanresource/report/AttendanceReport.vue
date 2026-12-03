@@ -3,7 +3,7 @@
     <v-row no-gutters>
       <v-col cols="12">
         <v-card>
-          <v-card-title class="indigo--text text--lighten-2 pb-1">
+          <v-card-title class="laras-title pb-1">
             <v-row v-if="main" no-gutters>
               <v-col cols="12" md="6">
                 Laporan Kehadiran
@@ -15,7 +15,7 @@
                       v-bind="attrs"
                       v-on="on"
                       v-shortkey="['ctrl', 'alt', 's']"
-                      color="blue darken-1"
+                      color="primary"
                       class="font-weight-regular"
                       dark
                       small
@@ -38,7 +38,7 @@
                     <v-btn
                       v-bind="attrs"
                       v-on="on"
-                      color="blue darken-1"
+                      color="primary"
                       dark
                       tile
                       small
@@ -68,7 +68,7 @@
                       v-bind="attrs"
                       v-on="on"
                       v-shortkey="['ctrl', 'alt', 'f']"
-                      color="green darken-1"
+                      color="primary"
                       class="font-weight-regular ml-1"
                       dark
                       small
@@ -95,7 +95,7 @@
                       v-bind="attrs"
                       v-on="on"
                       v-shortkey="['esc']"
-                      color="green darken-1"
+                      color="primary"
                       class="font-weight-regular ml-1"
                       dark
                       small
@@ -260,7 +260,7 @@
             </template>
             <template v-slot:[`item.checkInImage`]="{ item }">
               <span v-if="item.checkInImage != null && item.checkInImage.length > 0">
-                <v-btn small color="blue darken-1" dark @click="showImage(item.checkInImage)">
+                <v-btn small color="primary" dark @click="showImage(item.checkInImage)">
                   Tampilkan gambar 
                 </v-btn>
               </span>
@@ -270,7 +270,7 @@
             </template>
             <template v-slot:[`item.checkOutImage`]="{ item }">
               <span v-if="item.checkOutImage != null && item.checkOutImage.length > 0">
-                <v-btn small color="blue darken-1" dark @click="showImage(item.checkInImage)">
+                <v-btn small color="primary" dark @click="showImage(item.checkInImage)">
                   Tampilkan gambar 
                 </v-btn>
               </span>

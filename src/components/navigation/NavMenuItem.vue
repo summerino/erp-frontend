@@ -6,7 +6,7 @@
       :to="{ name: menuItem.link, params: menuItem.params }"
       :exact="menuItem.exact"
       :disabled="menuItem.disabled"
-      active-class="primary--text"
+      active-class="laras-active"
       link
     >
       <v-list-item-icon>
@@ -27,13 +27,11 @@
       :disabled="menuItem.disabled"
       :sub-group="subgroup"
       :to="menuItem.link"
+      color="white"
       link
     >
 
       <template v-slot:activator>
-        <v-list-item-icon v-if="!subgroup">
-          <v-icon :small="small">{{ menuItem.icon || 'mdi-circle-medium' }}</v-icon>
-        </v-list-item-icon>
         <v-list-item-content>
           <v-list-item-title>
             {{ menuItem.text }}

@@ -1,7 +1,7 @@
 <template>
   <div class="w-full">
     <v-card>
-      <v-card-title class="indigo--text text--lighten-2 pb-1">
+      <v-card-title class="laras-title pb-1">
         <v-row no-gutters>
           <v-col cols="12" md="8">
             Rencana Kunjungan
@@ -95,7 +95,7 @@
                         <v-btn
                           v-bind="attrs"
                           v-on="on"
-                          color="orange lighten-1"
+                          color="secondary"
                           icon
                           small
                           @click="edit(item)"
@@ -112,7 +112,7 @@
                         <v-btn
                           v-bind="attrs"
                           v-on="on"
-                          color="red"
+                          color="error"
                           icon
                           small
                           @click="remove(item)"
@@ -1005,7 +1005,7 @@ export default {
             name: `${planCount} Rencana Kunjungan`,
             start: first,
             end: second,
-            color: 'indigo',
+            color: 'primary',
             timed: false, //no timestamp
             titleCard: `${this.daysOfWeek[first.getDay()]}, ${format(first, 'dd-MMM-yyyy')}`,
             visitDay: first.getDay()
@@ -1038,7 +1038,7 @@ export default {
             name: `${planCount} Rencana Kunjungan`,
             start: new Date(this.currentDate),
             end: new Date(this.currentDate),
-            color: 'indigo',
+            color: 'primary',
             timed: false, //no timestamp
             titleCard: `${this.daysOfWeek[new Date(this.currentDate).getDay()]}, ${format(new Date(this.currentDate), 'dd-MMM-yyyy')}`,
             visitDay: new Date(this.currentDate).getDay()

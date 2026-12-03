@@ -1,7 +1,7 @@
 <template>
   <div class="w-full">
     <v-card v-if="main">
-      <v-card-title class="indigo--text text--lighten-2 pb-5">
+      <v-card-title class="laras-title pb-5">
         <v-row no-gutters>
           <v-col cols="12" md="7">
             Format Laporan Laba/Rugi
@@ -14,7 +14,7 @@
                   v-on="on"
                   v-shortkey="['ctrl', 'alt', 'n']"
                   :disabled="!auth.allowCreate"
-                  color="green darken-1"
+                  color="primary"
                   class="font-weight-regular"
                   dark
                   small
@@ -65,7 +65,7 @@
                       v-bind="attrs"
                       v-on="on"
                       :disabled="!auth.allowUpdate"
-                      color="blue"
+                      color="info"
                       icon
                       small
                       @click="move(item,'up')"
@@ -81,7 +81,7 @@
                       v-bind="attrs"
                       v-on="on"
                       :disabled="!auth.allowUpdate"
-                      color="blue"
+                      color="info"
                       icon
                       small
                       @click="move(item,'down')"
@@ -97,7 +97,7 @@
                       v-bind="attrs"
                       v-on="on"
                       :disabled="item.type !== 'S'"
-                      color="green darken-1"
+                      color="primary"
                       icon
                       small
                       @click="subTotal(item)"
@@ -113,7 +113,7 @@
                       v-bind="attrs"
                       v-on="on"
                       :disabled="!auth.allowUpdate"
-                      color="orange lighten-1"
+                      color="secondary"
                       icon
                       small
                       @click="edit(item)"
@@ -129,7 +129,7 @@
                       v-bind="attrs"
                       v-on="on"
                       :disabled="!auth.allowDelete"
-                      color="red"
+                      color="error"
                       icon
                       small
                       @click="remove(item)"
@@ -147,7 +147,7 @@
     </v-card>
 
     <v-card v-else-if="!main && !sub">
-      <v-card-title class="indigo--text text--lighten-2 pb-1">
+      <v-card-title class="laras-title pb-1">
         <v-row dense>
           <v-col cols="12" md="4">
             <span>{{ data.action === 'add' ? 'Tambah' : 'Ubah' }} Format Laporan Laba/Rugi</span>
@@ -161,7 +161,7 @@
             </label>
             <v-btn
               v-shortkey="['ctrl', 'enter']"
-              color="blue darken-2"
+              color="primary"
               class="font-weight-regular"
               dark
               small
@@ -308,7 +308,7 @@
         </v-form>
       </v-card-text>
       <v-divider></v-divider>
-      <v-card-title v-if="data.action === 'edit'" class="indigo--text text--lighten-2 pt-1">
+      <v-card-title v-if="data.action === 'edit'" class="laras-title pt-1">
         <v-row no-gutters>
           <v-col cols="12" md="12">
             Akun
@@ -334,7 +334,7 @@
                 <v-btn
                   v-bind="attrs"
                   v-on="on"
-                  color="blue"
+                  color="info"
                   icon
                   small
                   @click="moveCoa(item,'up')"
@@ -349,7 +349,7 @@
                 <v-btn
                   v-bind="attrs"
                   v-on="on"
-                  color="blue"
+                  color="info"
                   icon
                   small
                   @click="moveCoa(item,'down')"
@@ -365,7 +365,7 @@
     </v-card>
 
     <v-card v-else-if="!main && sub">
-      <v-card-title class="indigo--text text--lighten-2 pb-1">
+      <v-card-title class="laras-title pb-1">
         <v-row dense>
           <v-col cols="12" md="8">
             <span>Subtotal - {{data.name}}</span>
@@ -416,7 +416,7 @@
               <template v-slot:[`item.action`]="{ item }">
                 <v-btn
                   :disabled="!auth.allowUpdate"
-                  color="green"
+                  color="success"
                   icon
                   tile
                   @click="removeSub(item)"
@@ -442,7 +442,7 @@
               <template v-slot:[`item.action`]="{ item }">
                 <v-btn
                   :disabled="!auth.allowUpdate"
-                  color="green"
+                  color="success"
                   icon
                   tile
                   @click="insertSub(item)"

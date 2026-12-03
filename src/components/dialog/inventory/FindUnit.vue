@@ -8,7 +8,7 @@
   >
     <v-card>
       <v-toolbar
-        color="indigo darken-1"
+        color="primary"
         dark
         dense
       >

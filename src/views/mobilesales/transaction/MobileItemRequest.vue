@@ -1,7 +1,7 @@
 <template>
   <div class="w-full">
     <v-card>
-      <v-card-title class="indigo--text text--lighten-2 pb-1">
+      <v-card-title class="laras-title pb-1">
         <v-row no-gutters>
           <v-col cols="12" md="3">
             Permintaan Barang
@@ -23,7 +23,7 @@
                   <v-btn
                     v-bind="attrs"
                     v-on="on"
-                    color="blue darken-2 ml-1"
+                    color="primary ml-1"
                     class="font-weight-regular"
                     dark
                     small
@@ -55,7 +55,7 @@
                   v-on="on"
                   v-shortkey="['ctrl', 'alt', 's']"
                   :disabled="selected.length === 0 || !auth.allowApprove"
-                  color="green darken-1"
+                  color="primary"
                   class="font-weight-regular"
                   dark
                   small
@@ -75,7 +75,7 @@
                   v-on="on"
                   v-shortkey="['ctrl', 'alt', 't']"
                   :disabled="selected.length === 0 || !auth.allowReject"
-                  color="red darken-1"
+                  color="error"
                   class="font-weight-regular ml-1"
                   dark
                   small
@@ -116,7 +116,7 @@
               <v-btn
                 v-bind="attrs"
                 v-on="on"
-                color="orange lighten-1"
+                color="secondary"
                 icon
                 small
                 @click="edit(item)"
@@ -139,7 +139,7 @@
               <v-chip
                 v-bind="attrs"
                 v-on="on"
-                :color="item.mark.toUpperCase() === 'REJ' ? 'error' : 'green'"
+                :color="item.mark.toUpperCase() === 'REJ' ? 'error' : 'success'"
                 class="px-1"
                 dark
                 small
@@ -477,7 +477,7 @@
                                 v-on="on"
                                 v-shortkey="['ctrl', 'i']"
                                 :disabled="dialog.add && (inActive || !auth.allowUpdate)"
-                                class="blue--text"
+                                class="primary--text"
                                 small
                                 tile
                                 @click="addItem"
@@ -509,7 +509,7 @@
                                   v-bind="attrs"
                                   v-on="on"
                                   :disabled="dialog.add && (inActive || !auth.allowUpdate)"
-                                  color="red"
+                                  color="error"
                                   icon
                                   small
                                   @click="removeItem(item)"

@@ -3,7 +3,7 @@
     <v-row ref="filter" no-gutters>
       <v-col cols="12">
         <v-card>
-          <v-card-title class="indigo--text text--lighten-2 pb-1">
+          <v-card-title class="laras-title pb-1">
             <v-row no-gutters>
               <v-col cols="12" md="6">
                 Laporan Riwayat Pelacakan
@@ -15,7 +15,7 @@
                       v-bind="attrs"
                       v-on="on"
                       v-shortkey="['ctrl', 'alt', 's']"
-                      color="blue darken-1"
+                      color="primary"
                       class="font-weight-regular"
                       dark
                       small
@@ -35,7 +35,7 @@
                       v-bind="attrs"
                       v-on="on"
                       v-shortkey="['ctrl', 'alt', 'f']"
-                      color="green darken-1"
+                      color="primary"
                       class="font-weight-regular ml-1"
                       dark
                       small

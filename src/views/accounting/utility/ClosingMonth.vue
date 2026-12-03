@@ -1,7 +1,7 @@
 <template>
   <div class="w-full">
     <v-card v-if="main == 'home'">
-      <v-card-title class="indigo--text text--lighten-2 pb-1">
+      <v-card-title class="laras-title pb-1">
         <v-row dense>
           <v-col cols="12" md="2">
             Tutup Bulan
@@ -32,7 +32,7 @@
                   v-bind="attrs"
                   v-on="on"
                   v-shortkey="['ctrl', 'alt', 'n']"
-                  color="green darken-1"
+                  color="primary"
                   class="font-weight-regular"
                   dark
                   small
@@ -72,7 +72,7 @@
                 v-on="on"
                 icon
                 small
-                color="orange lighten-1"
+                color="secondary"
                 @click="edit(item)"
               >
                 <v-icon small>mdi-pencil</v-icon>
@@ -94,7 +94,7 @@
     </v-card>
 
     <v-card v-else-if="main == 'add'">
-      <v-card-title class="indigo--text text--lighten-2 pb-1">
+      <v-card-title class="laras-title pb-1">
         <v-row dense>
           <v-col cols="12" md="4">
             <span>Tambah Tutup Bulan</span>
@@ -106,7 +106,7 @@
                   v-bind="attrs"
                   v-on="on"
                   v-shortkey="['ctrl', 'enter']"
-                  color="blue darken-2"
+                  color="primary"
                   class="font-weight-regular"
                   :disabled="!auth.allowUpdate"
                   dark
@@ -228,7 +228,7 @@
     </v-card>
 
     <v-card v-else-if="main == 'edit'">
-      <v-card-title class="indigo--text text--lighten-2 pb-1">
+      <v-card-title class="laras-title pb-1">
         <v-row dense>
           <v-col cols="12" md="4">
             <span>Ubah Tutup Bulan</span>
@@ -243,7 +243,7 @@
                   v-bind="attrs"
                   v-on="on"
                   v-shortkey="['ctrl', 'enter']"
-                  color="blue darken-2"
+                  color="primary"
                   class="font-weight-regular"
                   :disabled="!auth.allowUpdate"
                   dark

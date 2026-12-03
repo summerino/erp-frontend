@@ -1,23 +1,14 @@
 <template>
   <v-menu offset-y left transition="slide-y-transition">
     <template v-slot:activator="{ on }">
-      <v-btn icon class="elevation-2" v-on="on">
-        <v-badge
-          color="success"
-          dot
-          bordered
-          offset-x="10"
-          offset-y="10"
-        >
-          <v-avatar size="40">
-            <v-img src="/images/avatars/avatar1.svg"></v-img>
-          </v-avatar>
-        </v-badge>
+      <v-btn tile depressed color="primary" class="laras-avatar" :aria-label="`Menu pengguna ${user.name}`" v-on="on">
+        {{ user.initials }}
       </v-btn>
     </template>
 
     <!-- user menu list -->
     <v-list dense nav>
+      <div class="px-2 pt-1 pb-2 text-caption font-weight-bold">{{ user.name }}</div>
       <v-list-item
         v-for="(item, index) in menu"
         :key="index"
@@ -41,7 +32,7 @@
           <v-icon small>mdi-logout-variant</v-icon>
         </v-list-item-icon>
         <v-list-item-content>
-          <v-list-item-title>Logout</v-list-item-title>
+          <v-list-item-title>Keluar</v-list-item-title>
         </v-list-item-content>
       </v-list-item>
     </v-list>
@@ -50,6 +41,7 @@
 
 <script>
 import config from '../../configs'
+import auth from '@/services/authorization.service'
 /*
 |---------------------------------------------------------------------
 | Toolbar User Component
@@ -60,8 +52,12 @@ import config from '../../configs'
 */
 export default {
   data() {
+    const info = auth.getUserInfo() || {}
+    const name = info.sub || ''
+
     return {
-      menu: config.toolbar.user
+      menu: config.toolbar.user,
+      user: { name, initials: (info.given_name || name).slice(0, 2).toUpperCase() }
     }
   },
   methods: {
@@ -71,3 +67,15 @@ export default {
   }
 }
 </script>
+
+<style scoped>
+.laras-avatar.v-btn {
+  min-width: 36px !important;
+  width: 36px;
+  height: 36px !important;
+  padding: 0 !important;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+</style>
