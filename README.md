@@ -1,11 +1,11 @@
-# ERP Frontend
+# Laras · ERP Frontend
 
 ![Vue 2.7](https://img.shields.io/badge/Vue-2.7-4FC08D?logo=vuedotjs)
 ![Vuetify 2](https://img.shields.io/badge/Vuetify-2-1867C0?logo=vuetify)
 ![Chart.js](https://img.shields.io/badge/Chart.js-3-FF6384?logo=chartdotjs)
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare)
 
-The web client for a multi-tenant ERP for distribution companies: purchasing, sales, inventory, accounting, finance and approvals. It talks to [erp-api](https://github.com/summerino/erp-api). The interface is in Indonesian.
+**Laras** (*selaras*, "in tune") is the web client for a multi-tenant ERP for distribution companies: purchasing, sales, inventory, accounting, finance and approvals. It talks to [erp-api](https://github.com/summerino/erp-api). The interface is in Indonesian.
 
 ## Live demo
 
@@ -86,6 +86,7 @@ This project was last touched in May 2024. In 2026 it was revived as a public de
 - **Fixed:** stored XSS in account and report names rendered with `v-html`.
 - **Fixed:** buttons stayed disabled after a page reload.
 - New: a "waking up" screen for the scale-to-zero API, a demo banner, a dashboard with charts, and a Cloudflare Workers deploy.
+- New identity, Laras: a green rail with a division mark per module, ruled white sheets on a warm ground, self-hosted Archivo with tabular figures, and stock Material colours mapped to theme roles across every page. See [DESIGN.md](DESIGN.md).
 - It stays on Vue 2 and Vue CLI 4 on purpose. The remaining `npm audit` findings are in build tooling that is not shipped to the browser. A Vue 3 + Vite migration is the next big step.
 
 [REVIVAL_NOTES.md](REVIVAL_NOTES.md) logs every decision, problem and fix.
