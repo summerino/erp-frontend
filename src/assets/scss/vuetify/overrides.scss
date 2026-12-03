@@ -12,8 +12,52 @@
   margin-bottom: 20px;
 }
 
-.v-application .text-number {
-  font-family: -apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji !important;
+// Laras: every figure sits on a fixed-width grid
+.v-application {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: #0E4D3A;
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid #0E4D3A;
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #9DAEA5 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #9DAEA5;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+// Cards: white sheets on the warm ground, ruled in green instead of lifted by a shadow
+.v-application .v-main .v-card:not(.v-card--flat):not(.v-sheet--outlined) {
+  box-shadow: none !important;
+  border-top: 4px solid #0E4D3A;
+}
+
+.v-application .v-main .v-card .v-card {
+  border-top: 0;
+}
+
+.v-application .v-card__title.laras-title {
+  color: #15201B;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0;
 }
 
 // List Component
@@ -67,17 +111,13 @@
   overflow-y: auto;
   min-height: 0px;
   padding: 8px 0;
-  background: linear-gradient(white 30%, rgba(255, 255, 255, 0)), linear-gradient(rgba(255, 255, 255, 0), white 70%) 0 100%, radial-gradient(farthest-side at 50% 0, rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0)), radial-gradient(farthest-side at 50% 100%, rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0)) 0 100%;
-  background-repeat: no-repeat;
-  background-size: 100% 40px, 100% 40px, 100% 15px, 100% 15px;
-  background-attachment: local, local, scroll, scroll;
 }
 
-.theme--dark .v-navigation-drawer__content {
-  background: none;
+// Tables: labels ranked by weight and case, an ink rule under the head, hairlines between rows
+.v-application .v-data-table.elevation-1 {
+  box-shadow: none !important;
 }
 
-// Tables
 .v-data-table {
   table {
     padding: 4px;
@@ -86,23 +126,30 @@
     th {
       text-transform: uppercase;
       white-space: nowrap;
+      font-size: 0.6875rem !important;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #4A5A52 !important;
+      border-bottom: 2px solid #15201B !important;
     }
 
     td {
-      border-bottom: 0 !important;
+      border-bottom: 1px solid #E3E5E0 !important;
     }
 
-    tbody {
-      tr {
-        transition: box-shadow 0.2s, transform 0.2s;
+    tbody tr {
+      transition: background-color 0.15s;
 
-        &:not(.v-data-table__selected):hover {
-          box-shadow: 0 3px 15px -2px rgba(0, 0, 0, 0.12);
-          transform: translateY(-4px);
-        }
+      &:not(.v-data-table__selected):hover {
+        background: #F1F5F2 !important;
       }
     }
   }
+}
+
+// Fixed headers draw their rule as an inset shadow
+.v-application .v-data-table--fixed-header > .v-data-table__wrapper > table > thead > tr > th {
+  box-shadow: inset 0 -2px 0 #15201B !important;
 }
 
 // Tabs

@@ -31,15 +31,17 @@ export default {
   },
 
   // light theme colors
+  // Laras identity: one committed green, vermilion only for overdue and errors, gold as the second data series.
+  // Every value below carries white text at 4.5:1 or better, except accent (gold), which takes ink text.
   light: {
-    background: '#ffffff',
-    surface: '#f2f5f8',
-    primary: '#0096c7',
-    secondary: '#a0b9c8',
-    accent: '#048ba8',
-    error: '#ef476f',
-    info: '#2196F3',
-    success: '#06d6a0',
-    warning: '#ffd166'
+    background: '#F4F3EF',
+    surface: '#FFFFFF',
+    primary: '#0E4D3A',
+    secondary: '#4A5A52',
+    accent: '#C9A227',
+    error: '#B53A22',
+    info: '#1F5F8B',
+    success: '#2E7D4F',
+    warning: '#8A6400'
   }
 }
