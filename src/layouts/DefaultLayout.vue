@@ -175,37 +175,71 @@ export default {
 </script>
 
 <style lang="scss">
+// Collapse and expand: rail width, top bar and page padding move together on one curve.
+// Every mark and icon is anchored so its centre is 36px from the rail's edge in both widths,
+// so nothing re-centres mid-motion; text fades instead of popping out.
+$rail-motion: 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+.laras-rail.v-navigation-drawer {
+  transition: transform $rail-motion, width $rail-motion, visibility $rail-motion;
+
+  // a pointer passing across the collapsed rail should not fling it open
+  &.v-navigation-drawer--is-mouseover,
+  &.v-navigation-drawer--is-mouseover .laras-rail__wide,
+  &.v-navigation-drawer--is-mouseover .laras-menu__label {
+    transition-delay: 120ms;
+  }
+}
+
+.v-application .v-main,
+.v-application .laras-topbar {
+  transition-duration: 240ms !important;
+  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .laras-rail.v-navigation-drawer,
+  .v-application .v-main,
+  .v-application .laras-topbar {
+    transition: none !important;
+  }
+}
+
 .laras-rail {
-  &.v-navigation-drawer--mini-variant {
-    .laras-rail__wide {
+  // a scrollbar would steal width and shift every mark; the rail still scrolls by wheel, touch and keys
+  .v-navigation-drawer__content {
+    overflow-x: hidden;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
       display: none;
-    }
-
-    .laras-brand {
-      padding: 24px 18px 20px;
-    }
-
-    // the 72px rail has no room for a scrollbar; it still scrolls
-    .v-navigation-drawer__content {
-      scrollbar-width: none;
-
-      &::-webkit-scrollbar {
-        display: none;
-      }
-    }
-
-    .v-list-item {
-      justify-content: center;
-      padding: 0;
-    }
-
-    .v-list-item__icon:first-child {
-      margin: 0 !important;
     }
   }
 
+  .laras-rail__wide {
+    white-space: nowrap;
+    transition: opacity 160ms ease-out;
+  }
+
+  &.v-navigation-drawer--mini-variant {
+    .laras-rail__wide {
+      opacity: 0;
+    }
+
+    // only module marks and submenu kinds show; open submenus fold away
+    .v-list-group__items {
+      display: none;
+    }
+  }
+
+  // left-anchored in both widths (Vuetify centres items when collapsed, which shifts the icons)
+  .v-list-item {
+    justify-content: flex-start !important;
+    padding: 0 12px;
+  }
+
   .laras-brand {
-    padding: 24px 20px 20px;
+    padding: 24px 18px 20px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   }
 
@@ -229,7 +263,7 @@ export default {
   }
 
   .laras-version {
-    padding: 12px 20px;
+    padding: 12px 18px;
     font-size: 11px;
     letter-spacing: 0.08em;
     color: #9FC2B2;
@@ -242,7 +276,7 @@ export default {
   }
 
   .v-list-item .v-icon {
-    color: #9FC2B2 !important;
+    color: #CFE0D7 !important;
   }
 
   .v-list-item.laras-active {

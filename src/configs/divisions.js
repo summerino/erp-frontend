@@ -24,6 +24,19 @@ export function divisionCode(name = '') {
   return (words.length > 1 ? words[0][0] + words[1][0] : name.slice(0, 2)).toUpperCase()
 }
 
+// Every module repeats the same submenu kinds, so each kind gets one icon the eye learns once.
+// The menu table's own icons (a circled M, a clipboard, a line) are too generic to tell apart in the narrow rail.
+const KIND_ICONS = {
+  'Data Master': 'mdi-database-outline',
+  'Transaksi': 'mdi-file-document-edit-outline',
+  'Laporan': 'mdi-chart-box-outline',
+  'Utilitas': 'mdi-cog-outline'
+}
+
+export function menuIcon(item = {}) {
+  return KIND_ICONS[item.text] || item.icon || 'mdi-circle-medium'
+}
+
 // The chain of menu labels that leads to a route, e.g. ['Penjualan', 'Transaksi', 'Order Penjualan'].
 export function menuTrail(menu, routeName, trail = []) {
   for (const node of menu || []) {

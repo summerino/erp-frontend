@@ -52,19 +52,14 @@ export default {
     color: #CFE0D7;
   }
 
-  // collapsed rail: only the division marks stay, centred in the 72px rail
-  .v-navigation-drawer--mini-variant & {
-    padding: 8px;
+  .laras-menu__label {
+    white-space: nowrap;
+    transition: opacity 160ms ease-out;
+  }
 
-    .laras-menu__group {
-      justify-content: center;
-      padding-left: 0;
-      padding-right: 0;
-    }
-
-    .laras-menu__label {
-      display: none;
-    }
+  // collapsed rail: the marks sit where they always sit (centre 36px), only the labels fade
+  .v-navigation-drawer--mini-variant & .laras-menu__label {
+    opacity: 0;
   }
 
   .laras-menu__group--active {
