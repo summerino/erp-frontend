@@ -3,7 +3,7 @@
     <div v-for="(item, index) in menu" :key="index">
       <div v-if="item.text" class="laras-menu__group" :class="{ 'laras-menu__group--active': item.text === active }">
         <span class="laras-menu__mark" aria-hidden="true">{{ code(item.text) }}</span>
-        {{ item.text }}
+        <span class="laras-menu__label">{{ item.text }}</span>
       </div>
       <nav-menu :menu="item.items" />
     </div>
@@ -50,6 +50,21 @@ export default {
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: #CFE0D7;
+  }
+
+  // collapsed rail: only the division marks stay, centred in the 72px rail
+  .v-navigation-drawer--mini-variant & {
+    padding: 8px;
+
+    .laras-menu__group {
+      justify-content: center;
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .laras-menu__label {
+      display: none;
+    }
   }
 
   .laras-menu__group--active {
