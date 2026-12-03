@@ -6,5 +6,7 @@
     "directory": "./dist",
     // Vue router uses history mode, so unknown paths must serve index.html.
     "not_found_handling": "single-page-application"
-  }
+  },
+  // Cloudflare builds of non-production branches run `wrangler preview`, which requires this block.
+  "previews": {}
 }
