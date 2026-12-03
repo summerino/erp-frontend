@@ -32,6 +32,9 @@
     >
 
       <template v-slot:activator>
+        <v-list-item-icon v-if="!subgroup">
+          <v-icon :small="small">{{ menuItem.icon || 'mdi-circle-medium' }}</v-icon>
+        </v-list-item-icon>
         <v-list-item-content>
           <v-list-item-title>
             {{ menuItem.text }}

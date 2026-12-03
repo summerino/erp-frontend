@@ -35,7 +35,7 @@
         <div class="laras-panel__title">Menunggu persetujuan <span>{{ queue.total }}</span></div>
         <table class="laras-queue">
           <thead>
-            <tr><th>Dokumen</th><th class="text-right">Menunggu</th></tr>
+            <tr><th>Dokumen</th><th class="laras-queue__age text-right">Menunggu</th></tr>
           </thead>
           <tbody>
             <tr v-for="doc in queue.rows" :key="doc.code" tabindex="0" @click="openQueue" @keyup.enter="openQueue">
@@ -365,6 +365,7 @@ export default {
 
 .laras-queue {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   font-size: 13px;
 }
@@ -378,6 +379,10 @@ export default {
   text-align: left;
   color: #4A5A52;
   border-bottom: 2px solid #15201B;
+}
+
+.laras-queue th.laras-queue__age {
+  width: 100px;
 }
 
 .laras-queue td {
@@ -395,6 +400,13 @@ export default {
   background: #F1F5F2;
 }
 
+.laras-queue__code,
+.laras-queue__meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .laras-queue__code {
   font-weight: 700;
   color: #15201B;
@@ -404,10 +416,6 @@ export default {
   margin-top: 2px;
   font-size: 13px;
   color: #4A5A52;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  max-width: 220px;
 }
 
 .laras-queue__empty {

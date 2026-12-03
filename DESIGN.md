@@ -190,7 +190,7 @@ A green house on warm paper, with vermilion held back for alarm and gold for the
 
 ## Layout
 
-A fixed 248px green rail on the left (a temporary drawer below 1264px, opened from the top bar), a 64px white top bar ruled 2px green, and content padded 24px 28px (16px 12px under 600px).
+A 248px green rail on the left that the top-bar menu button collapses to 72px (marks and icons only, expanding on hover; remembered per browser), a temporary drawer below 1264px, a 64px white top bar ruled 2px green, and content padded 24px 28px (16px 12px under 600px).
 
 Each page opens with a head: a square division mark beside the title and a 13px period or context line, closed by a 1px rule. Below it, a 12-column grid with 20px gaps (12px on phones): four KPI tiles at 3 columns each (6 below 1264px, 12 below 600px), then wide 8-column and narrow 4-column panels (both full width below 960px). List and form pages use Vuetify cards on the same ground.
 

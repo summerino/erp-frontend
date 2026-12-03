@@ -7,6 +7,9 @@
       dark
       floating
       width="248"
+      mini-variant-width="72"
+      :mini-variant="collapsed"
+      :expand-on-hover="collapsed"
       color="primary"
       class="laras-rail"
       :right="$vuetify.rtl"
@@ -15,22 +18,22 @@
         <div class="laras-brand">
           <div class="d-flex align-center">
             <laras-mark :size="36" />
-            <div class="laras-wordmark">{{ product.name }}</div>
+            <div class="laras-wordmark laras-rail__wide">{{ product.name }}</div>
           </div>
-          <div class="laras-tagline">{{ product.tagline }}</div>
+          <div class="laras-tagline laras-rail__wide">{{ product.tagline }}</div>
         </div>
       </template>
 
       <main-menu :menu="navigation.menu" :active="trail[0]" />
 
       <template v-slot:append>
-        <div class="laras-version">{{ product.name }} {{ product.version }}</div>
+        <div class="laras-version laras-rail__wide">{{ product.name }} {{ product.version }}</div>
       </template>
     </v-navigation-drawer>
 
     <!-- Top bar: where you are, for which company, as whom -->
     <v-app-bar app flat color="white" height="64" class="laras-topbar">
-      <v-app-bar-nav-icon class="d-lg-none" aria-label="Buka menu" @click.stop="drawer = !drawer"></v-app-bar-nav-icon>
+      <v-app-bar-nav-icon :aria-label="menuToggleLabel" class="ml-n2 mr-2" @click.stop="toggleMenu"></v-app-bar-nav-icon>
 
       <div class="d-flex align-center min-w-0">
         <span v-if="division && $route.name !== 'dashboard'" class="laras-division mr-3" aria-hidden="true">{{ division }}</span>
@@ -71,6 +74,16 @@ import LarasMark from '../components/brand/LarasMark'
 import MainMenu from '../components/navigation/MainMenu'
 import ToolbarUser from '../components/toolbar/ToolbarUser'
 
+const COLLAPSED_KEY = 'laras.railCollapsed'
+
+function readCollapsed() {
+  try {
+    return localStorage.getItem(COLLAPSED_KEY) === '1'
+  } catch (e) {
+    return false
+  }
+}
+
 export default {
   components: {
     LarasMark,
@@ -81,6 +94,7 @@ export default {
   data() {
     return {
       drawer: null,
+      collapsed: readCollapsed(),
       navigation: []
     }
   },
@@ -102,12 +116,34 @@ export default {
       // A submenu and its only page often share a name ("Pelanggan / Pelanggan"); show it once.
       return (menuTrail(this.navigation.menu, this.$route.name) || []).filter((x, i, all) => x !== all[i - 1])
     },
+    // large screens collapse the rail to its marks; smaller ones slide the drawer in and out
+    canCollapse() {
+      return this.$vuetify.breakpoint.lgAndUp
+    },
+    menuToggleLabel() {
+      if (!this.canCollapse) return this.drawer ? 'Tutup menu' : 'Buka menu'
+
+      return this.collapsed ? 'Lebarkan menu' : 'Ciutkan menu'
+    },
     division() {
       return this.trail.length ? divisionCode(this.trail[0]) : ''
     }
   },
 
   methods: {
+    toggleMenu() {
+      if (!this.canCollapse) {
+        this.drawer = !this.drawer
+
+        return
+      }
+      this.collapsed = !this.collapsed
+      try {
+        localStorage.setItem(COLLAPSED_KEY, this.collapsed ? '1' : '')
+      } catch (e) {
+        // storage blocked: the choice lasts for this visit only
+      }
+    },
     getCompanyInfo() {
       api.getAll(this.endpoint.systemManagement.companyProfile, {
         params: {
@@ -140,6 +176,34 @@ export default {
 
 <style lang="scss">
 .laras-rail {
+  &.v-navigation-drawer--mini-variant {
+    .laras-rail__wide {
+      display: none;
+    }
+
+    .laras-brand {
+      padding: 24px 18px 20px;
+    }
+
+    // the 72px rail has no room for a scrollbar; it still scrolls
+    .v-navigation-drawer__content {
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    .v-list-item {
+      justify-content: center;
+      padding: 0;
+    }
+
+    .v-list-item__icon:first-child {
+      margin: 0 !important;
+    }
+  }
+
   .laras-brand {
     padding: 24px 20px 20px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.14);

@@ -171,3 +171,9 @@ First deploy run passed. `/health` returns ok, migrations ran, and the seed load
 - **Finish review** asked for eight fixes; all applied (marks stronger and lit, money right-aligned, KPI notes use the 3-month average instead of "this month Rp 0", sign-in clears the demo bar, radius 0, five type sizes, Indonesian banner, breadcrumb dedupe).
 - **To do by the owner:** set the Cloudflare build variable `VUE_APP_DEMO_BANNER` to `Demo — data diatur ulang setiap hari` so the live banner is Indonesian.
 - Lint and `npm run build` pass. The build's warnings are Dart Sass deprecation notices from Vuetify 2's own SCSS.
+
+## 2026-12-03 — Rail and queue fixes (frontend PR `laras-rail-collapse`)
+
+- **Problem:** at about 1536px wide the dashboard approval queue overflowed its panel (status pills and the "Menunggu" heading ran past the edge). Cause: an auto-layout table with a no-wrap meta line. Fix: fixed table layout, a 100px status column, and ellipsis on document code and meta.
+- **Collapsible rail.** The menu button now collapses the rail to 72px on large screens (Laras mark, division marks and icons only) and expands it on hover; the choice is remembered per browser. On smaller screens it still opens the drawer. In collapsed mode the rail hides its scrollbar so the marks stay centred.
+- **Icons back** on the Data Master / Transaksi / Laporan menus under each module, at the owner's request (they had been removed after the finish review).
