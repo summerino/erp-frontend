@@ -59,8 +59,8 @@ export default {
       const s = this.summary || {}
 
       return [
-        { label: 'Sales this month', value: money(s.salesThisMonth || 0), icon: 'mdi-cash-plus', color: 'primary' },
-        { label: 'Purchases this month', value: money(s.purchasesThisMonth || 0), icon: 'mdi-cart-outline', color: 'secondary' },
+        { label: 'Sales, last 3 months', value: money(s.sales || 0), icon: 'mdi-cash-plus', color: 'primary' },
+        { label: 'Purchases, last 3 months', value: money(s.purchases || 0), icon: 'mdi-cart-outline', color: 'secondary' },
         { label: 'Outstanding receivables', value: money(s.outstanding || 0), icon: 'mdi-account-cash-outline', color: 'warning' },
         { label: 'Active customers', value: s.customers || 0, icon: 'mdi-account-group-outline', color: 'success' }
       ]
