@@ -32,7 +32,7 @@ export default {
       endpoint: state => state.api.endpoint
     }),
     defaultColor() {
-      if (this.color === undefined) return 'green'
+      if (this.color === undefined) return 'primary'
       return this.color
     },
     defaultCaption() {

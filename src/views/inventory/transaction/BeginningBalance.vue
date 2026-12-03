@@ -1,7 +1,7 @@
 <template>
   <div class="w-full">
     <v-card>
-      <v-card-title class="indigo--text text--lighten-2 pb-1">
+      <v-card-title class="laras-title pb-1">
         <v-row v-if="!posting" no-gutters>
           <v-col cols="12" md="3">
             Saldo Awal Persediaan
@@ -23,7 +23,7 @@
                   <v-btn
                     v-bind="attrs"
                     v-on="on"
-                    color="blue darken-2 ml-1"
+                    color="primary ml-1"
                     class="font-weight-regular"
                     dark
                     small
@@ -58,7 +58,7 @@
                   v-on="on"
                   v-shortkey="['ctrl', 'alt', 'u']"
                   icon
-                  color="blue"
+                  color="info"
                   @click="openUpload()"
                   @shortkey="openUpload()"
                 >
@@ -75,7 +75,7 @@
                   v-bind="attrs"
                   v-on="on"
                   v-shortkey="['ctrl', 'alt', 'n']"
-                  color="green darken-1"
+                  color="primary"
                   class="font-weight-regular"
                   dark
                   small
@@ -103,7 +103,7 @@
                   v-bind="attrs"
                   v-on="on"
                   v-shortkey="['ctrl', 'alt', 'p']"
-                  color="blue darken-2"
+                  color="primary"
                   class="font-weight-regular"
                   dark
                   small
@@ -224,7 +224,7 @@
               <v-btn
                 v-bind="attrs"
                 v-on="on"
-                color="orange lighten-1"
+                color="secondary"
                 icon
                 small
                 @click="edit(item)"
@@ -240,7 +240,7 @@
                 v-bind="attrs"
                 v-on="on"
                 :disabled="!auth.allowDelete"
-                color="red"
+                color="error"
                 icon
                 small
                 @click="remove(item)"
@@ -268,34 +268,34 @@
         hide-default-footer
       >
         <template v-slot:[`item.inisialbarang`]="{ item }">
-          <span :class="item.mark ? 'red--text' : 'black--text'">
+          <span :class="item.mark ? 'error--text' : 'black--text'">
             {{ item.inisialbarang }}
           </span>
         </template>
         <template v-slot:[`item.satuanbarang`]="{ item }">
-          <span :class="item.mark ? 'red--text' : 'black--text'">
+          <span :class="item.mark ? 'error--text' : 'black--text'">
             {{ item.satuanbarang }}
           </span>
         </template>
         <template v-slot:[`item.qtybarang`]="{ item }">
-          <span :class="item.mark ? 'red--text' : 'black--text'">
+          <span :class="item.mark ? 'error--text' : 'black--text'">
             {{ item.qtybarang | formatCurrency }}
           </span>
         </template>
         <template v-slot:[`item.hargabarang`]="{ item }">
-          <span :class="item.mark ? 'red--text' : 'black--text'">
+          <span :class="item.mark ? 'error--text' : 'black--text'">
             {{ item.hargabarang | formatCurrency }}
           </span>
         </template>
         <template v-slot:[`item.catatan`]="{ item }">
-          <span :class="item.mark ? 'red--text' : 'black--text'">
+          <span :class="item.mark ? 'error--text' : 'black--text'">
             {{ item.catatan }}
           </span>
         </template>
       </v-data-table>
       <v-card-text v-if="posting">
         <span >
-          * Data yang berwana <span class="red--text">merah</span> tidak akan di proses.
+          * Data yang berwana <span class="error--text">merah</span> tidak akan di proses.
         </span>
       </v-card-text>
     </v-card>
@@ -524,7 +524,7 @@
                           v-bind="attrs"
                           v-on="on"
                           v-shortkey="['ctrl', 'i']"
-                          class="blue--text"
+                          class="primary--text"
                           small
                           tile
                           @click="addItem"
@@ -556,7 +556,7 @@
                             v-bind="attrs"
                             v-on="on"
                             :disabled="(data.action === 'add' && !auth.allowCreate) || (data.action === 'edit' && !auth.allowUpdate)"
-                            color="red"
+                            color="error"
                             icon
                             small
                             @click="removeItem(item)"

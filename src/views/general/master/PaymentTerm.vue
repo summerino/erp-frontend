@@ -1,7 +1,7 @@
 <template>
   <div class="w-full">
     <v-card v-if="main">
-      <v-card-title class="indigo--text text--lighten-2 pb-1">
+      <v-card-title class="laras-title pb-1">
         <v-row dense>
           <v-col cols="12" md="3">
             Syarat Pembayaran
@@ -33,7 +33,7 @@
                   v-on="on"
                   v-shortkey="['ctrl', 'alt', 'n']"
                   :disabled="!auth.allowCreate"
-                  color="green darken-1"
+                  color="primary"
                   class="font-weight-regular"
                   dark
                   small
@@ -70,7 +70,7 @@
               <v-btn
                 v-bind="attrs"
                 v-on="on"
-                color="orange lighten-1"
+                color="secondary"
                 icon
                 small
                 @click="edit(item)"
@@ -86,7 +86,7 @@
                 v-bind="attrs"
                 v-on="on"
                 :disabled="item.id === 1 || !auth.allowDelete"
-                color="red"
+                color="error"
                 icon
                 small
                 @click="remove(item)"
@@ -101,7 +101,7 @@
     </v-card>
 
     <v-card v-else>
-      <v-card-title class="indigo--text text--lighten-2 pb-1">
+      <v-card-title class="laras-title pb-1">
         <v-row dense>
           <v-col cols="12" md="4">
             <span>{{ data.action === 'add' ? 'Tambah' : 'Ubah' }} Syarat Pembayaran</span>
@@ -120,7 +120,7 @@
                   v-on="on"
                   v-shortkey="['ctrl', 'enter']"
                   :disabled="data.id === 1 || (data.action === 'edit' && !auth.allowUpdate)"
-                  color="blue darken-2"
+                  color="primary"
                   class="font-weight-regular"
                   dark
                   small

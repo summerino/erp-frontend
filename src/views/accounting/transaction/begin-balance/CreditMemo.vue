@@ -1,7 +1,7 @@
 <template>
   <div class="w-full">
     <v-card v-if="main">
-      <v-card-title class="indigo--text text--lighten-2 pb-1">
+      <v-card-title class="laras-title pb-1">
         <v-row v-if="!posting" no-gutters>
           <v-col cols="12" md="3">
             Saldo Awal Nota Kredit
@@ -23,7 +23,7 @@
                   <v-btn
                     v-bind="attrs"
                     v-on="on"
-                    color="blue darken-2 ml-1"
+                    color="primary ml-1"
                     class="font-weight-regular"
                     dark
                     small
@@ -58,7 +58,7 @@
                   v-on="on"
                   v-shortkey="['ctrl', 'alt', 'u']"
                   icon
-                  color="blue"
+                  color="info"
                   @click="openUpload()"
                   @shortkey="openUpload()"
                 >
@@ -75,7 +75,7 @@
                   v-bind="attrs"
                   v-on="on"
                   v-shortkey="['ctrl', 'alt', 'n']"
-                  color="green darken-1"
+                  color="primary"
                   class="font-weight-regular"
                   dark
                   small
@@ -103,7 +103,7 @@
                   v-bind="attrs"
                   v-on="on"
                   v-shortkey="['ctrl', 'alt', 'p']"
-                  color="blue darken-2"
+                  color="primary"
                   class="font-weight-regular"
                   dark
                   small
@@ -170,7 +170,7 @@
                 v-on="on"
                 icon
                 small
-                color="orange lighten-1"
+                color="secondary"
                 @click="edit(item)"
               >
                 <v-icon small>mdi-pencil</v-icon>
@@ -185,7 +185,7 @@
                 v-on="on"
                 icon
                 small
-                color="red"
+                color="error"
                 @click="remove(item)"
                 :disabled="!auth.allowDelete"
               >
@@ -224,50 +224,50 @@
         hide-default-footer
       >
         <template v-slot:[`item.no`]="{ item }">
-          <span :class="item.mark ? 'red--text' : 'black--text'">
+          <span :class="item.mark ? 'error--text' : 'black--text'">
             {{ item.no }}
           </span>
         </template>
         <template v-slot:[`item.kode`]="{ item }">
-          <span :class="item.mark ? 'red--text' : 'black--text'">
+          <span :class="item.mark ? 'error--text' : 'black--text'">
             {{ item.kode }}
           </span>
         </template>
         <template v-slot:[`item.kodepelanggan`]="{ item }">
-          <span :class="item.mark ? 'red--text' : 'black--text'">
+          <span :class="item.mark ? 'error--text' : 'black--text'">
             {{ item.kodepelanggan }}
           </span>
         </template>
         <template v-slot:[`item.tanggal`]="{ item }">
-          <span :class="item.mark ? 'red--text' : 'black--text'">
+          <span :class="item.mark ? 'error--text' : 'black--text'">
             {{ item.tanggal | formatDate('dd-MMM-yyyy') }}
           </span>
         </template>
         <template v-slot:[`item.tipe`]="{ item }">
-          <span :class="item.mark ? 'red--text' : 'black--text'">
+          <span :class="item.mark ? 'error--text' : 'black--text'">
             {{ item.tipe }}
           </span>
         </template>
         <template v-slot:[`item.nilai`]="{ item }">
-          <span :class="item.mark ? 'red--text' : 'black--text'">
+          <span :class="item.mark ? 'error--text' : 'black--text'">
             {{ item.nilai | formatCurrency }}
           </span>
         </template>
         <template v-slot:[`item.catatan`]="{ item }">
-          <span :class="item.mark ? 'red--text' : 'black--text'">
+          <span :class="item.mark ? 'error--text' : 'black--text'">
             {{ item.catatan }}
           </span>
         </template>
       </v-data-table>
       <v-card-text v-if="posting">
         <span >
-          * Data yang berwana <span class="red--text">merah</span> tidak akan di proses.
+          * Data yang berwana <span class="error--text">merah</span> tidak akan di proses.
         </span>
       </v-card-text>
     </v-card>
 
     <v-card v-else>
-      <v-card-title class="indigo--text text--lighten-2 pb-1">
+      <v-card-title class="laras-title pb-1">
         <v-row dense>
           <v-col cols="12" md="4">
             <span>{{ data.action === 'add' ? 'Tambah' : 'Ubah' }} Saldo Awal Nota Kredit</span>
@@ -285,7 +285,7 @@
                   v-bind="attrs"
                   v-on="on"
                   v-shortkey="['ctrl', 'enter']"
-                  color="blue darken-2"
+                  color="primary"
                   class="font-weight-regular"
                   :disabled="data.action === 'edit' && !auth.allowUpdate"
                   dark

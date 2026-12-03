@@ -9,7 +9,7 @@
   >
     <v-card>
       <v-toolbar
-        color="indigo darken-1"
+        color="primary"
         max-height="64"
         dark
       >
@@ -36,7 +36,7 @@
             <v-card-actions class="justify-end pr-2">
             <v-btn
               :disabled="this.grid.data.length < 1"
-              color="red"
+              color="error"
               class="font-weight-regular"
               dark
               small
@@ -47,7 +47,7 @@
               Hapus Semua Barang
             </v-btn>
             <v-btn
-              color="green"
+              color="success"
               class="font-weight-regular"
               dark
               small
@@ -81,7 +81,7 @@
                       <v-btn
                         v-bind="attrs"
                         v-on="on"
-                        color="red"
+                        color="error"
                         icon
                         small
                         @click="removeItem(item)"
@@ -108,7 +108,7 @@
     >
       <v-card>
         <v-toolbar
-          color="indigo darken-1"
+          color="primary"
           max-height="64"
           dark
         >

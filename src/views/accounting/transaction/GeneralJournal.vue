@@ -1,7 +1,7 @@
 <template>
   <div class="w-full">
     <v-card>
-      <v-card-title class="indigo--text text--lighten-2 pb-1">
+      <v-card-title class="laras-title pb-1">
         <v-row no-gutters>
           <v-col cols="12" md="2">
             Jurnal Umum
@@ -23,7 +23,7 @@
                   <v-btn
                     v-bind="attrs"
                     v-on="on"
-                    color="blue darken-2 ml-1"
+                    color="primary ml-1"
                     class="font-weight-regular"
                     dark
                     small
@@ -54,7 +54,7 @@
                   v-bind="attrs"
                   v-on="on"
                   v-shortkey="['ctrl', 'alt', 'n']"
-                  color="green darken-1"
+                  color="primary"
                   class="font-weight-regular"
                   dark
                   small
@@ -95,7 +95,7 @@
                 v-bind="attrs"
                 v-on="on"
                 :disabled="(item.mark.toUpperCase() === 'V') || (!auth.allowUpdate)"
-                color="orange lighten-1"
+                color="secondary"
                 icon
                 small
                 @click="edit(item)"
@@ -111,7 +111,7 @@
                 v-bind="attrs"
                 v-on="on"
                 :disabled="(item.mark.toUpperCase() !== 'A') || (!auth.allowVoid)"
-                color="red"
+                color="error"
                 icon
                 small
                 @click="remove(item)"
@@ -128,7 +128,7 @@
               <v-chip
                 v-bind="attrs"
                 v-on="on"
-                :color="item.mark.toUpperCase() === 'V' ? 'error' : 'green'"
+                :color="item.mark.toUpperCase() === 'V' ? 'error' : 'success'"
                 class="px-1"
                 dark
                 small
@@ -393,7 +393,7 @@
                                 v-on="on"
                                 v-shortkey="['ctrl', 'i']"
                                 :disabled="isVoid"
-                                class="blue--text"
+                                class="primary--text"
                                 small
                                 tile
                                 @click="addDetail"
@@ -425,7 +425,7 @@
                                   v-bind="attrs"
                                   v-on="on"
                                   :disabled="isVoid"
-                                  color="red"
+                                  color="error"
                                   icon
                                   small
                                   @click="removeDetail(item)"

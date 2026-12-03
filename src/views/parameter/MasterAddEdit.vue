@@ -2,14 +2,14 @@
   <div class="d-flex flex-column flex-grow-1">
     <div class="w-full">
       <v-card>
-        <v-card-title class="indigo--text text--lighten-2 pb-1">
+        <v-card-title class="laras-title pb-1">
           <v-row dense>
             <v-col cols="12" md="6">
               <span class="mx-1">{{ action === edit ? 'Ubah' : 'Tambah' }} {{ param }}</span>
             </v-col>
             <!-- <v-col cols="12" md="6" class="text-right">
               <v-btn
-                color="blue darken-2"
+                color="primary"
                 class="font-weight-regular"
                 dark
                 small
@@ -32,7 +32,7 @@
                     v-bind="attrs"
                     v-on="on"
                     v-shortkey="['ctrl', 's']"
-                    color="blue darken-2"
+                    color="primary"
                     class="font-weight-regular"
                     dark
                     small

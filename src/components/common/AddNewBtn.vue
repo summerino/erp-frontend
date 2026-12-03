@@ -5,7 +5,7 @@
           v-bind="attrs"
           v-on="on"
           v-shortkey="['ctrl', 'alt', 'n']"
-          color="green darken-1"
+          color="primary"
           class="font-weight-regular"
           dark
           small

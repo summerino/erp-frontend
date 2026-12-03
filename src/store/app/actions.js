@@ -16,7 +16,7 @@ const showInfo = ({ state, commit }, message) => {
 
   setTimeout(() => {
     commit('showToast', {
-      color: 'blue',
+      color: 'info',
       icon: 'mdi-information-outline',
       message,
       timeout: 4000
@@ -55,7 +55,7 @@ const showSuccess = ({ state, commit }, message) => {
 
   setTimeout(() => {
     commit('showToast', {
-      color: 'green darken-2',
+      color: 'success',
       message,
       timeout: 4000
     })

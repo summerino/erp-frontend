@@ -6,7 +6,7 @@
         v-on="on"
         v-shortkey="['ctrl', 'alt', 't']"
         icon
-        color="blue"
+        color="info"
         @click="templateExcel"
         @shortkey="templateExcel"
       >

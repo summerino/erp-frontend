@@ -8,7 +8,7 @@
   >
     <v-card>
     <v-toolbar
-        color="indigo darken-1"
+        color="primary"
         dark
       >
         <v-toolbar-title>Jenjang Promo</v-toolbar-title>
@@ -155,7 +155,7 @@
                             v-on="on"
                             v-shortkey="['ctrl', 'i']"
                             :disabled="grid.data != null ? isUnlimited : false"
-                            class="blue--text"
+                            class="primary--text"
                             small
                             tile
                             @click="addTier"
@@ -186,7 +186,7 @@
                             <v-btn
                               v-bind="attrs"
                               v-on="on"
-                              color="red"
+                              color="error"
                               icon
                               small
                               @click="removeItem(item)"
@@ -315,7 +315,7 @@
             </v-tabs-items>
             <v-card-actions class="justify-end pb-2 pr-2">
             <v-btn
-              color="green"
+              color="success"
               class="font-weight-regular"
               dark
               small

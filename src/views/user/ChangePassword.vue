@@ -1,7 +1,7 @@
 <template>
   <div class="w-full">
     <v-card>
-      <v-card-title class="indigo--text text--lighten-2 pb-1">
+      <v-card-title class="laras-title pb-1">
         <v-row dense>
           <v-col cols="12">
             Ubah kata sandi
@@ -93,7 +93,7 @@
             </v-col>
             <v-col cols="12" md="1" class="pl-md-1">
               <v-btn
-                color="blue darken-2"
+                color="primary"
                 class="font-weight-regular"
                 dark
                 small
@@ -108,7 +108,7 @@
             </v-col>
             <v-col cols="12" md="8" class="pl-md-1">
               <v-btn
-                color="blue darken-2"
+                color="primary"
                 class="font-weight-regular"
                 dark
                 small

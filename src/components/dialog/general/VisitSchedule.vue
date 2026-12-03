@@ -11,7 +11,7 @@
   >
     <v-card :style="{ background: $vuetify.theme.themes[theme].surface }">
       <v-toolbar
-        color="indigo darken-1"
+        color="primary"
         dark
         dense
       >
@@ -139,7 +139,7 @@
                             v-on="on"
                             v-shortkey="['ctrl', 'alt', 'n']"
                             :disabled="!data.areaId1"
-                            class="blue--text"
+                            class="primary--text"
                             small
                             tile
                             @click="addCustomer"
@@ -169,7 +169,7 @@
                             <v-btn
                               v-bind="attrs"
                               v-on="on"
-                              color="red"
+                              color="error"
                               icon
                               small
                               @click="removeItem(item)"
@@ -353,7 +353,7 @@
     >
       <v-card>
         <v-toolbar
-          color="indigo darken-1"
+          color="primary"
           dark
           dense
         >

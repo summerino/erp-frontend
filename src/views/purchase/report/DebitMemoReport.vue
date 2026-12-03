@@ -3,7 +3,7 @@
     <v-row ref="filter" no-gutters>
       <v-col cols="12">
         <v-card>
-          <v-card-title class="indigo--text text--lighten-2 pb-1">
+          <v-card-title class="laras-title pb-1">
             <v-row v-if="main" no-gutters>
               <v-col cols="12" md="6">
                 Laporan Nota Debit
@@ -15,7 +15,7 @@
                       v-bind="attrs"
                       v-on="on"
                       v-shortkey="['ctrl', 'alt', 's']"
-                      color="blue darken-1"
+                      color="primary"
                       class="font-weight-regular"
                       dark
                       small
@@ -38,7 +38,7 @@
                     <v-btn
                       v-bind="attrs"
                       v-on="on"
-                      color="blue darken-1"
+                      color="primary"
                       dark
                       tile
                       small
@@ -68,7 +68,7 @@
                       v-bind="attrs"
                       v-on="on"
                       v-shortkey="['ctrl', 'alt', 'f']"
-                      color="green darken-1"
+                      color="primary"
                       class="font-weight-regular ml-1"
                       dark
                       small
@@ -98,7 +98,7 @@
                     <v-btn
                       v-bind="attrs"
                       v-on="on"
-                      color="blue darken-1"
+                      color="primary"
                       dark
                       tile
                       small
@@ -128,7 +128,7 @@
                       v-bind="attrs"
                       v-on="on"
                       v-shortkey="['esc']"
-                      color="green darken-1"
+                      color="primary"
                       class="font-weight-regular ml-1"
                       dark
                       small

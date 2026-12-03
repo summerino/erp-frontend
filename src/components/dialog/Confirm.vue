@@ -10,7 +10,7 @@
       <v-card-text v-show="message">{{ message }}</v-card-text>
       <v-card-actions class="justify-center pb-2">
         <v-btn
-          color="red darken-2"
+          color="error"
           class="font-weight-regular"
           dark
           small

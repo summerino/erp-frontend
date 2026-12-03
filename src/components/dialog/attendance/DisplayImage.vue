@@ -7,7 +7,7 @@
   >
     <v-card>
       <v-toolbar
-        color="deep-purple darken-1"
+        color="primary"
         max-height="64"
         dark
       >
