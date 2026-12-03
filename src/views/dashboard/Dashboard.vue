@@ -186,7 +186,7 @@ export default {
         callbacks: { label: (c) => ` ${c.dataset.label || c.label}: ${money(c.raw)}` }
       }
       const legend = { position: 'bottom', align: 'start', labels: { boxWidth: 12, boxHeight: 12, color: INK } }
-      const options = (extra) => ({ responsive: true, maintainAspectRatio: false, animation: { duration: 400 }, ...extra })
+      const options = (extra) => ({ responsive: true, maintainAspectRatio: false, animation: matchMedia('(prefers-reduced-motion: reduce)').matches ? false : { duration: 400 }, ...extra })
       const bar = { borderRadius: 0, maxBarThickness: 48, categoryPercentage: 0.6, barPercentage: 0.9 }
       const valueAxis = { grid: { color: RULE, drawBorder: false }, ticks: { callback: short } }
 
