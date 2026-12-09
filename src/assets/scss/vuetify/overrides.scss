@@ -1,0 +1,192 @@
+/**
+ * Vuetify Styles Overrides
+ */
+
+// Flex min-width: 0
+.v-application .d-flex {
+  min-width: 0;
+}
+
+// Text Overrides
+.v-application p {
+  margin-bottom: 20px;
+}
+
+// Laras: every figure sits on a fixed-width grid
+.v-application {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: #0E4D3A;
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid #0E4D3A;
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #9DAEA5 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #9DAEA5;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+// Cards: white sheets on the warm ground, ruled in green instead of lifted by a shadow
+.v-application .v-main .v-card:not(.v-card--flat):not(.v-sheet--outlined) {
+  box-shadow: none !important;
+  border-top: 4px solid #0E4D3A;
+}
+
+.v-application .v-main .v-card .v-card {
+  border-top: 0;
+}
+
+.v-application .v-card__title.laras-title {
+  color: #15201B;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+// List Component
+.v-list-item__title {
+  font-size: 0.975rem;
+  font-weight: 600;
+}
+
+.v-list-item__action:first-child,
+.v-list-item__icon:first-child {
+  margin-right: 14px !important;
+}
+
+.v-application--is-rtl {
+  .v-list-item__action:first-child,
+  .v-list-item__icon:first-child {
+    margin-right: 0 !important;
+    margin-left: 14px !important;
+  }
+}
+
+.v-list-item__action:first-child,
+.v-list-item__icon:first-child {
+  margin-right: 14px !important;
+}
+
+.v-list-group__header__append-icon .v-icon {
+  font-size: 1rem;
+}
+
+.v-list-group__header .v-list-item__icon.v-list-group__header__append-icon {
+  min-width: 0 !important;
+}
+
+.v-list-item__icon {
+  margin: auto;
+  justify-content: center;
+}
+
+.v-list-group--sub-group .v-list-group__header {
+  padding-left: $spacer !important;
+}
+
+.v-list-group__items {
+  margin-bottom: $spacer;
+}
+
+// Navigation Drawer
+.v-navigation-drawer__content {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  min-height: 0px;
+  padding: 8px 0;
+}
+
+// Tables: labels ranked by weight and case, an ink rule under the head, hairlines between rows
+.v-application .v-data-table.elevation-1 {
+  box-shadow: none !important;
+}
+
+.v-data-table {
+  table {
+    padding: 4px;
+    padding-bottom: 8px;
+
+    th {
+      text-transform: uppercase;
+      white-space: nowrap;
+      font-size: 0.6875rem !important;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #4A5A52 !important;
+      border-bottom: 2px solid #15201B !important;
+    }
+
+    td {
+      border-bottom: 1px solid #E3E5E0 !important;
+    }
+
+    tbody tr {
+      transition: background-color 0.15s;
+
+      &:not(.v-data-table__selected):hover {
+        background: #F1F5F2 !important;
+      }
+    }
+  }
+}
+
+// Fixed headers draw their rule as an inset shadow
+.v-application .v-data-table--fixed-header > .v-data-table__wrapper > table > thead > tr > th {
+  box-shadow: inset 0 -2px 0 #15201B !important;
+}
+
+// Tabs
+.v-tabs-items {
+  background-color: transparent !important;
+}
+
+// Buttons
+// .theme--dark.v-btn:not(.v-btn--flat):not(.v-btn--text):not(.v-btn--outlined) {
+//   background-color: #273743;
+// }
+
+// Rows
+.row {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+// Utilities
+.text-right .v-text-field__slot input {
+  text-align: right;
+}
+
+.row-pointer {
+  table {
+    tbody {
+      tr {
+        cursor: pointer;
+      }
+    }
+  }
+}
+
+.no-border .v-input__slot:before {
+  border-style: none !important;
+}
+.no-border .v-input__slot {
+  // margin-top: 8px;
+  margin-bottom: 0 !important;
+}

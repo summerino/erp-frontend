@@ -1,0 +1,539 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T10:03:07+00:00",
+  "title": "Design System: Laras",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Laras Green",
+        "canonical": "#0E4D3A",
+        "tonalRamp": [
+          "#001008",
+          "#0A2C21",
+          "#214B3C",
+          "#396D5A",
+          "#5A8F7B",
+          "#84B09E",
+          "#AED3C3",
+          "#DAF6EA"
+        ]
+      },
+      "secondary": {
+        "role": "secondary",
+        "displayName": "Moss Slate",
+        "canonical": "#4A5A52",
+        "tonalRamp": [
+          "#070D0A",
+          "#1F2723",
+          "#39453F",
+          "#56655E",
+          "#77877F",
+          "#9BA9A2",
+          "#C1CCC6",
+          "#E8F1EC"
+        ]
+      },
+      "accent": {
+        "role": "secondary",
+        "displayName": "Gamelan Gold",
+        "canonical": "#C9A227",
+        "tonalRamp": [
+          "#160800",
+          "#362100",
+          "#583D00",
+          "#7E5C00",
+          "#A07D00",
+          "#C0A24F",
+          "#E0C786",
+          "#FFEDBB"
+        ]
+      },
+      "error": {
+        "role": "tertiary",
+        "displayName": "Brick",
+        "canonical": "#B53A22",
+        "tonalRamp": [
+          "#240000",
+          "#4C0400",
+          "#771D0B",
+          "#A63620",
+          "#CD5A42",
+          "#EA8570",
+          "#FFB09D",
+          "#FFDCCC"
+        ]
+      },
+      "vermilion": {
+        "role": "tertiary",
+        "displayName": "Vermilion",
+        "canonical": "#D9462B",
+        "tonalRamp": [
+          "#270000",
+          "#500000",
+          "#7E0E00",
+          "#AE280D",
+          "#D65037",
+          "#F37F67",
+          "#FFAC97",
+          "#FFD8C7"
+        ]
+      },
+      "info": {
+        "role": "tertiary",
+        "displayName": "Harbour Blue",
+        "canonical": "#1F5F8B",
+        "tonalRamp": [
+          "#000C1D",
+          "#032840",
+          "#174666",
+          "#2E668F",
+          "#5088B3",
+          "#7CABD1",
+          "#A8CFEE",
+          "#D4F3FF"
+        ]
+      },
+      "success": {
+        "role": "tertiary",
+        "displayName": "Ledger Green",
+        "canonical": "#2E7D4F",
+        "tonalRamp": [
+          "#001103",
+          "#002E15",
+          "#124F2D",
+          "#2A7147",
+          "#4E9468",
+          "#7BB58E",
+          "#A7D7B6",
+          "#D4F9DF"
+        ]
+      },
+      "warning": {
+        "role": "tertiary",
+        "displayName": "Turmeric",
+        "canonical": "#8A6400",
+        "tonalRamp": [
+          "#160800",
+          "#352100",
+          "#583C00",
+          "#7D5B02",
+          "#A07C33",
+          "#BFA066",
+          "#E0C696",
+          "#FFECC7"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#15201B",
+        "tonalRamp": [
+          "#080C0A",
+          "#202724",
+          "#3B4540",
+          "#59645F",
+          "#798680",
+          "#9DA8A3",
+          "#C3CCC7",
+          "#E9F0ED"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Kertas",
+        "canonical": "#F4F3EF",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#252523",
+          "#43423F",
+          "#62615E",
+          "#83827F",
+          "#A6A5A2",
+          "#CAC9C7",
+          "#EFEEEC"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Sheet",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#E3E5E0",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#242523",
+          "#41423F",
+          "#60625E",
+          "#81837F",
+          "#A4A6A2",
+          "#C8CAC6",
+          "#EEEFEC"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Page Rule",
+        "canonical": "#D5D8D2",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#242623",
+          "#41433F",
+          "#60625D",
+          "#81837E",
+          "#A4A6A1",
+          "#C8CAC6",
+          "#EDEFEC"
+        ]
+      },
+      "row-hover": {
+        "role": "neutral",
+        "displayName": "Row Hover",
+        "canonical": "#F1F5F2",
+        "tonalRamp": [
+          "#0A0B0B",
+          "#242624",
+          "#404341",
+          "#5F6260",
+          "#808381",
+          "#A3A6A4",
+          "#C7CAC8",
+          "#EDEFED"
+        ]
+      },
+      "row-active": {
+        "role": "neutral",
+        "displayName": "Row Active",
+        "canonical": "#E3EFE9",
+        "tonalRamp": [
+          "#080C0A",
+          "#212724",
+          "#3C4440",
+          "#5A645F",
+          "#7B8580",
+          "#9FA7A3",
+          "#C4CBC7",
+          "#EAF0ED"
+        ]
+      },
+      "rail-text": {
+        "role": "neutral",
+        "displayName": "Rail Text",
+        "canonical": "#E7EFEA",
+        "tonalRamp": [
+          "#090C0A",
+          "#222624",
+          "#3E4340",
+          "#5D635F",
+          "#7E8480",
+          "#A1A7A3",
+          "#C6CAC7",
+          "#ECF0ED"
+        ]
+      },
+      "rail-label": {
+        "role": "neutral",
+        "displayName": "Rail Label",
+        "canonical": "#CFE0D7",
+        "tonalRamp": [
+          "#070D0A",
+          "#1F2723",
+          "#3A453F",
+          "#57655E",
+          "#78867F",
+          "#9CA9A2",
+          "#C2CCC6",
+          "#E8F1EC"
+        ]
+      },
+      "rail-muted": {
+        "role": "neutral",
+        "displayName": "Rail Muted",
+        "canonical": "#9FC2B2",
+        "tonalRamp": [
+          "#030E09",
+          "#172922",
+          "#30483E",
+          "#4B695C",
+          "#6C8A7D",
+          "#92ACA0",
+          "#B9CFC5",
+          "#E2F3EB"
+        ]
+      },
+      "quiet": {
+        "role": "neutral",
+        "displayName": "Quiet",
+        "canonical": "#9DAEA5",
+        "tonalRamp": [
+          "#070D0A",
+          "#1F2723",
+          "#3A453F",
+          "#57655E",
+          "#77877F",
+          "#9CA9A2",
+          "#C1CCC6",
+          "#E8F1EC"
+        ]
+      },
+      "wait-tint": {
+        "role": "neutral",
+        "displayName": "Wait Tint",
+        "canonical": "#F6EEC8",
+        "tonalRamp": [
+          "#0E0B02",
+          "#292513",
+          "#48422A",
+          "#686243",
+          "#8A8363",
+          "#ACA68A",
+          "#CFCAB2",
+          "#F3EFDD"
+        ]
+      },
+      "wait-ink": {
+        "role": "neutral",
+        "displayName": "Wait Ink",
+        "canonical": "#6E5810",
+        "tonalRamp": [
+          "#120A00",
+          "#302300",
+          "#50400C",
+          "#735F22",
+          "#958045",
+          "#B6A472",
+          "#D7C89F",
+          "#FAEECE"
+        ]
+      },
+      "late-tint": {
+        "role": "neutral",
+        "displayName": "Late Tint",
+        "canonical": "#FBE5DF",
+        "tonalRamp": [
+          "#100908",
+          "#2C2220",
+          "#4C3E3B",
+          "#6E5D58",
+          "#907E79",
+          "#B1A19D",
+          "#D3C6C2",
+          "#F7ECE9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles, KPI values, sign-in title and lede; the wordmark at 800 uppercase."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page-head division mark letters, compact wordmark."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Root text size (15px) for content."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Meta lines, periods, KPI notes, breadcrumbs, queue rows."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase tracked labels: KPI labels, table heads, rail groups, division-mark letters, status pills."
+      }
+    },
+    "shadows": [
+      {
+        "name": "table-head-rule",
+        "value": "inset 0 -2px 0 #15201B",
+        "purpose": "Draws the ink rule under a fixed table header; a rule, not elevation."
+      }
+    ],
+    "motion": [
+      {
+        "name": "tuning",
+        "value": "1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; 0.14s stagger; scaleX 1 to 0.4 to 1",
+        "purpose": "Laras mark waiting state; off under prefers-reduced-motion."
+      },
+      {
+        "name": "page-fade",
+        "value": "opacity 0.2s ease",
+        "purpose": "Route change cross-fade."
+      },
+      {
+        "name": "row-hover",
+        "value": "background-color 0.15s",
+        "purpose": "Table and queue row hover tint."
+      },
+      {
+        "name": "chart-enter",
+        "value": "400ms, Chart.js default easing",
+        "purpose": "Dashboard chart entry."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "600px"
+      },
+      {
+        "name": "md",
+        "value": "960px"
+      },
+      {
+        "name": "lg",
+        "value": "1264px"
+      },
+      {
+        "name": "xl",
+        "value": "1904px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Save, new, search and dialog action bars.",
+      "html": "<button class=\"ds-btn-primary\">Simpan</button>",
+      "css": ".ds-btn-primary { font-family: Archivo, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; font-size: 15px; font-weight: 700; padding: 0 16px; height: 36px; border: 0; border-radius: 0; color: #fff; cursor: pointer; transition: filter 0.15s; background: #0E4D3A; } .ds-btn-primary:hover { filter: brightness(1.15); } .ds-btn-primary:focus-visible { outline: 2px solid #0E4D3A; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Edit and print.",
+      "html": "<button class=\"ds-btn-secondary\">Ubah</button>",
+      "css": ".ds-btn-secondary { font-family: Archivo, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; font-size: 15px; font-weight: 700; padding: 0 16px; height: 36px; border: 0; border-radius: 0; color: #fff; cursor: pointer; transition: filter 0.15s; background: #4A5A52; } .ds-btn-secondary:hover { filter: brightness(1.15); } .ds-btn-secondary:focus-visible { outline: 2px solid #0E4D3A; outline-offset: 2px; }"
+    },
+    {
+      "name": "Error Button",
+      "kind": "button",
+      "refersTo": "button-error",
+      "description": "Delete and cancel.",
+      "html": "<button class=\"ds-btn-error\">Hapus</button>",
+      "css": ".ds-btn-error { font-family: Archivo, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; font-size: 15px; font-weight: 700; padding: 0 16px; height: 36px; border: 0; border-radius: 0; color: #fff; cursor: pointer; transition: filter 0.15s; background: #B53A22; } .ds-btn-error:hover { filter: brightness(1.15); } .ds-btn-error:focus-visible { outline: 2px solid #0E4D3A; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "",
+      "description": "Outlined field, square, green on focus.",
+      "html": "<label class=\"ds-field\"><span>Nama pengguna</span><input value=\"admin\"></label>",
+      "css": ".ds-field { font-family: Archivo, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #4A5A52; } .ds-field input { font: inherit; font-size: 14px; color: #15201B; padding: 12px; border: 1px solid #9DAEA5; border-radius: 0; background: #fff; } .ds-field input:hover { border-color: #15201B; } .ds-field input:focus { outline: none; border: 2px solid #0E4D3A; padding: 11px; }"
+    },
+    {
+      "name": "Rail Group",
+      "kind": "nav",
+      "refersTo": "nav-rail",
+      "description": "Green rail group with division marks; the current module is lit.",
+      "html": "<nav class=\"ds-rail\"><div class=\"ds-grp\"><span class=\"ds-mk\">PB</span>Pembelian</div><a class=\"ds-item\">Transaksi</a><div class=\"ds-grp ds-on\"><span class=\"ds-mk\">PJ</span>Penjualan</div><a class=\"ds-item ds-act\">Order Penjualan</a></nav>",
+      "css": ".ds-rail { font-family: Archivo, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; width: 248px; background: #0E4D3A; padding: 8px 12px 16px; } .ds-grp { display: flex; align-items: center; gap: 10px; padding: 20px 8px 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #CFE0D7; } .ds-on { color: #fff; } .ds-mk { display: inline-grid; place-items: center; width: 32px; height: 24px; border: 1px solid #CFE0D7; color: #fff; font-weight: 800; letter-spacing: 0.04em; } .ds-on .ds-mk { background: #F4F3EF; border-color: #F4F3EF; color: #0E4D3A; } .ds-item { display: block; padding: 10px 8px; font-size: 13px; font-weight: 600; color: #E7EFEA; cursor: pointer; } .ds-item:hover { background: rgba(255,255,255,0.08); } .ds-act, .ds-act:hover { background: #F4F3EF; color: #0E4D3A; }"
+    },
+    {
+      "name": "Page Head",
+      "kind": "custom",
+      "refersTo": "division-mark-page",
+      "description": "Division mark, title and context line over a 1px rule.",
+      "html": "<header class=\"ds-head\"><span class=\"ds-dm\">DB</span><div><h1>Ringkasan Usaha</h1><div class=\"ds-per\">Okt – Des 2026 · faktur disetujui</div></div></header>",
+      "css": ".ds-head { font-family: Archivo, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; display: flex; align-items: flex-end; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid #D5D8D2; background: #F4F3EF; } .ds-dm { display: grid; place-items: center; width: 52px; height: 52px; background: #0E4D3A; color: #fff; font-size: 20px; font-weight: 800; } .ds-head h1 { margin: 0; font-size: 30px; font-weight: 700; line-height: 1.15; color: #15201B; } .ds-per { margin-top: 2px; font-size: 13px; color: #4A5A52; }"
+    },
+    {
+      "name": "KPI Tile",
+      "kind": "card",
+      "refersTo": "kpi-tile",
+      "description": "Ruled figure tile; vermilion rule for an alert figure.",
+      "html": "<div class=\"ds-kpis\"><div class=\"ds-kpi\"><div class=\"ds-lb\">Penjualan 3 bulan</div><div class=\"ds-v\"><small>Rp</small>26,149,200</div><div class=\"ds-n\">rata-rata Rp 8,716,400 per bulan</div></div><div class=\"ds-kpi ds-alert\"><div class=\"ds-lb\">Piutang lewat jatuh tempo</div><div class=\"ds-v\"><small>Rp</small>21,687,600</div><div class=\"ds-n\">dari Rp 26,149,200 piutang terbuka</div></div></div>",
+      "css": ".ds-kpis { font-family: Archivo, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; background: #F4F3EF; padding: 20px; } .ds-kpi { padding: 18px 20px; background: #fff; border-top: 4px solid #0E4D3A; } .ds-alert { border-top-color: #D9462B; } .ds-lb { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5A52; } .ds-v { margin-top: 8px; font-size: 30px; font-weight: 700; line-height: 1.1; color: #15201B; white-space: nowrap; } .ds-v small { margin-right: 4px; font-size: 13px; font-weight: 600; color: #4A5A52; } .ds-n { margin-top: 6px; font-size: 13px; color: #4A5A52; } .ds-alert .ds-n { color: #B53A22; font-weight: 600; }"
+    },
+    {
+      "name": "Approval Queue",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Panel with a ruled table and fixed-width status pills.",
+      "html": "<article class=\"ds-pn\"><div class=\"ds-pt\">Menunggu persetujuan <span>4</span></div><table><thead><tr><th>Dokumen</th><th class=\"r\">Menunggu</th></tr></thead><tbody><tr tabindex=\"0\"><td><b>SO-261125-00001</b><div class=\"ds-m\">Order Penjualan · CV Sumber Rejeki</div></td><td class=\"r\"><span class=\"ds-st ds-late\">8 HARI</span></td></tr><tr tabindex=\"0\"><td><b>PO-261130-00001</b><div class=\"ds-m\">Order Pembelian · PT Kopi Nusantara</div></td><td class=\"r\"><span class=\"ds-st ds-wait\">3 HARI</span></td></tr></tbody></table></article>",
+      "css": ".ds-pn { font-family: Archivo, 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; padding: 20px; background: #fff; max-width: 380px; } .ds-pt { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; font-size: 15px; font-weight: 700; color: #15201B; } .ds-pt span { font-size: 13px; font-weight: 500; color: #4A5A52; } .ds-pn table { width: 100%; border-collapse: collapse; font-size: 13px; } .ds-pn th { padding: 0 6px 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-align: left; color: #4A5A52; border-bottom: 2px solid #15201B; } .ds-pn th.r, .ds-pn td.r { text-align: right; } .ds-pn td { padding: 9px 6px; border-bottom: 1px solid #E3E5E0; color: #15201B; } .ds-pn tbody tr { cursor: pointer; transition: background-color 0.15s; } .ds-pn tbody tr:hover { background: #F1F5F2; } .ds-pn tbody tr:focus-visible { outline: 2px solid #0E4D3A; outline-offset: -2px; } .ds-m { margin-top: 2px; color: #4A5A52; } .ds-st { display: inline-block; width: 84px; padding: 3px 0; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-align: center; } .ds-wait { background: #F6EEC8; color: #6E5810; } .ds-late { background: #FBE5DF; color: #B53A22; }"
+    },
+    {
+      "name": "Laras Mark (tuning)",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "The brand tile; tuning is the waiting state and the one authored motion.",
+      "html": "<svg class=\"ds-mark\" width=\"64\" height=\"64\" viewBox=\"0 0 36 36\" role=\"img\" aria-label=\"Laras\"><rect width=\"36\" height=\"36\" fill=\"#0E4D3A\"/><rect x=\"3\" y=\"3\" width=\"30\" height=\"30\" fill=\"#F4F3EF\"/><rect class=\"ds-bar\" x=\"9\" y=\"10\" width=\"18\" height=\"4\" fill=\"#0E4D3A\"/><rect class=\"ds-bar ds-b2\" x=\"9\" y=\"16\" width=\"18\" height=\"4\" fill=\"#0E4D3A\"/><rect class=\"ds-bar ds-b3\" x=\"9\" y=\"22\" width=\"18\" height=\"4\" fill=\"#D9462B\"/></svg>",
+      "css": ".ds-mark { display: block; } .ds-bar { transform-box: fill-box; transform-origin: left center; animation: ds-tune 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; } .ds-b2 { animation-delay: 0.14s; } .ds-b3 { animation-delay: 0.28s; } @keyframes ds-tune { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.4); } } @media (prefers-reduced-motion: reduce) { .ds-bar { animation: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The State-Enterprise Identity Manual",
+    "overview": "Laras is set like a 1970s Indonesian state-enterprise identity programme: one committed green owns the shell, a strict grid holds every figure, and every module wears its own square two-letter division mark. Screens are light, for daytime office work, dense enough for back-office staff who scan figures and act on documents all day.\n\nDepth comes from rules, not shadows. White work sheets sit on a warm off-white ground, each ruled across the top in green; tables are headed by an ink rule and divided by hairlines. Corners are square everywhere. Colour is rationed: green is the house, vermilion is spent only on what is overdue or wrong, gold is the second data series.\n\nThe look refuses the stock blue Material admin template: no grey lifted cards, no rounded chips, no gradients, no illustrated sign-in.",
+    "keyCharacteristics": [
+      "One green (#0E4D3A) for the rail, rules, primary actions, focus and selection.",
+      "Square corners (radius 0) on every component, set once in Vuetify.",
+      "Archivo variable (400-800) on a five-step scale, tabular figures app-wide.",
+      "Labels rank by weight, case and tracking, never by size.",
+      "Square division marks identify modules on the rail, in the top bar and at the page head."
+    ],
+    "rules": [
+      {
+        "name": "The One Green Rule",
+        "body": "Green is the only brand colour in the shell. Any page reaches for `primary` before anything else; there is no second accent.",
+        "section": "colors"
+      },
+      {
+        "name": "The Vermilion Rationing Rule",
+        "body": "Vermilion appears only where something is overdue, late, failing or destructive. Fills use #D9462B; any text in that hue uses error #B53A22.",
+        "section": "colors"
+      },
+      {
+        "name": "The Weight-and-Case Rule",
+        "body": "A label is distinguished by weight, case and tracking at 11px, never by a bigger size.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Every figure sits on a fixed-width grid (`font-variant-numeric: tabular-nums` on the app root); money columns are right-aligned, and amounts read \"Rp\" plus a comma-grouped integer with no decimals.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ruled-Not-Lifted Rule",
+        "body": "A sheet is marked by a 4px green top rule, never by a shadow. Nested cards drop the rule.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** open every new page with its division mark, title and a 13px context line over a 1px rule.",
+      "**Do** colour buttons by role: primary save/new/search, secondary edit/print, error delete/cancel, success active, info upload.",
+      "**Do** put new cards on the ground with the 4px green top rule; use the card-title class for their titles.",
+      "**Do** right-align money and keep tabular figures; prefix amounts with \"Rp\".",
+      "**Do** use the 84px status pill for document state so a column of states lines up.",
+      "**Do** use the tuning mark for any waiting state, and honour reduced motion."
+    ],
+    "donts": [
+      "**Don't** add shadows, gradients or rounded corners to anything in the page.",
+      "**Don't** use vermilion for anything that is not overdue, late, failing or destructive, and never set small text in #D9462B.",
+      "**Don't** put white text on gold, or use quiet (#9DAEA5) for text.",
+      "**Don't** raise a label's size to rank it; use weight, case and tracking.",
+      "**Don't** introduce a second typeface or a Material colour name (blue, grey darken-2) in place of a theme role."
+    ]
+  }
+}

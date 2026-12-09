@@ -1,0 +1,915 @@
+<template>
+  <div class="w-full">
+    <v-card>
+      <v-card-title class="laras-title pb-1">
+        <v-row no-gutters>
+          <v-col cols="12" md="2">
+            Nota Debit
+          </v-col>
+          <v-col cols="12" md="6" >
+            <v-row no-gutters>
+              <v-text-field
+                append-icon="mdi-magnify"
+                label="Cari..."
+                class="font-weight-regular mt-0 pt-0"
+                single-line
+                v-model="grid.search"
+                :readonly="filter.isAdvancedSearch"
+                @click:append-outer="advancedSearch"
+                @keyup.enter="getList(false)"
+              ></v-text-field>            
+              <v-tooltip bottom>
+                <template v-slot:activator="{ on, attrs }">
+                  <v-btn
+                    v-bind="attrs"
+                    v-on="on"
+                    color="primary ml-1"
+                    class="font-weight-regular"
+                    dark
+                    small
+                    tile
+                    @click="advancedSearch"
+                  >
+                    <v-icon>
+                      mdi-magnify-plus-outline
+                    </v-icon>
+                  </v-btn>
+                </template>
+                <span class="text-caption">Pencarian Lanjutan</span>
+              </v-tooltip>
+              <export-excel
+                ref="exportExcel"
+                :company="companyName"
+                :filters="filter"
+                :grid="grid"
+                :gridDefOpts="gridDefOpts"
+                title="Daftar Note Debit"
+              ></export-excel>
+            </v-row>
+          </v-col>
+          <v-col cols="12" md="4" class="text-right">
+            <v-tooltip bottom>
+              <template v-slot:activator="{ on, attrs }">
+                <v-btn
+                  v-bind="attrs"
+                  v-on="on"
+                  v-shortkey="['ctrl', 'alt', 'n']"
+                  color="primary"
+                  class="font-weight-regular"
+                  dark
+                  small
+                  tile
+                  @click="add"
+                  @shortkey="add"
+                  :disabled="!auth.allowCreate"
+                >
+                  <v-icon left>mdi-plus</v-icon>
+                  Data Baru
+                </v-btn>
+              </template>
+              <span class="text-caption">(Ctrl + Alt + N)</span>
+            </v-tooltip>
+          </v-col>
+        </v-row>
+      </v-card-title>
+      <v-card-text v-if="true" class="pb-1">
+        <advanced-search @search="search"></advanced-search>
+      </v-card-text>
+      <v-data-table
+        :headers="grid.columns"
+        :footer-props="{ itemsPerPageOptions: gridDefOpts.pageSizes }"
+        :height="gridDefOpts.height"
+        :items="grid.data"
+        :items-per-page="gridDefOpts.pageSize"
+        :options.sync="grid.options"
+        :server-items-length="grid.total"
+        :sort-by="grid.options.sortBy"
+        :sort-desc="grid.options.sortDesc"
+        class="elevation-1"
+        fixed-header
+      >
+        <template v-slot:[`item.action`]="{ item }">
+          <v-tooltip bottom>
+            <template v-slot:activator="{ on, attrs }">
+              <v-btn
+                v-bind="attrs"
+                v-on="on"
+                color="secondary"
+                icon
+                small
+                @click="edit(item)"
+              >
+                <v-icon small>mdi-pencil</v-icon>
+              </v-btn>
+            </template>
+            <span class="text-caption">Ubah</span>
+          </v-tooltip>
+          <v-tooltip bottom>
+            <template v-slot:activator="{ on, attrs }">
+              <v-btn
+                v-bind="attrs"
+                v-on="on"
+                :disabled="(item.mark.toUpperCase() !== 'PP') || !auth.allowVoid"
+                color="error"
+                icon
+                small
+                @click="remove(item)"
+              >
+                <v-icon small>mdi-close-thick</v-icon>
+              </v-btn>
+            </template>
+            <span class="text-caption">Void</span>
+          </v-tooltip>
+        </template>
+        <template v-slot:[`item.date`]="{ item }">
+          {{ item.date | formatDate('dd-MMM-yyyy') }}
+        </template>
+        <template v-slot:[`item.amount`]="{ item }">
+          {{ item.amount | formatCurrency }}
+        </template>
+        <template v-slot:[`item.used`]="{ item }">
+          {{ item.used | formatCurrency }}
+        </template>
+        <template v-slot:[`item.remaining`]="{ item }">
+          {{ item.remaining | formatCurrency }}
+        </template>
+        <template v-slot:[`item.mark`]="{ item }">
+          <v-tooltip bottom>
+            <template v-slot:activator="{ on, attrs }">
+              <v-chip
+                v-bind="attrs"
+                v-on="on"
+                :color="item.mark.toUpperCase() === 'V' ? 'error' : 'success'"
+                class="px-1"
+                dark
+                small
+              >
+                {{ item.mark }}
+              </v-chip>
+            </template>
+            <span class="text-caption">{{ item.status }}</span>
+          </v-tooltip>
+        </template>
+      </v-data-table>
+    </v-card>
+
+    <v-dialog
+      v-model="dialog.add"
+      transition="dialog-bottom-transition"
+      fullscreen
+      hide-overlay
+      persistent
+      scrollable
+      @keydown.esc="close"
+    >
+      <v-card :style="{ background: $vuetify.theme.themes[theme].surface }">
+        <v-toolbar
+          color="primary"
+          max-height="64"
+          dark
+        >
+          <v-btn icon dark @click="dialog.add = false">
+            <v-icon>mdi-close</v-icon>
+          </v-btn>
+          <v-toolbar-title>Nota Debit</v-toolbar-title>
+          <v-spacer></v-spacer>
+          <v-toolbar-items>
+            <v-tooltip bottom>
+              <template v-slot:activator="{ on, attrs }">
+                <v-btn
+                  v-bind="attrs"
+                  v-on="on"
+                  v-shortkey="['ctrl', 'enter']"
+                  :disabled="data.srcTrans === 2 || (data.action === 'edit' && !auth.allowUpdate)"
+                  dark
+                  text
+                  @click="save(true)"
+                  @shortkey="save(true)"
+                >Simpan & Tutup</v-btn>
+              </template>
+              <span class="text-caption">(Ctrl + Enter)</span>
+            </v-tooltip>
+            <v-divider vertical></v-divider>
+            <v-menu
+              bottom
+              eager
+              left
+              open-on-hover
+            >
+              <template v-slot:activator="{ on, attrs }">
+                <v-btn
+                  v-bind="attrs"
+                  v-on="on"
+                  dark
+                  icon
+                >
+                  <v-icon>mdi-menu-down</v-icon>
+                </v-btn>
+              </template>
+              <v-list class="cursor-pointer">
+                <v-list-item
+                  v-shortkey="['ctrl', 's']"
+                  :disabled="data.srcTrans === 2 || (data.action === 'edit' && !auth.allowUpdate)"
+                  @click="save(false)"
+                  @shortkey="save(false)"
+                >
+                  <v-list-item-title>
+                    <v-tooltip bottom>
+                      <template v-slot:activator="{ on, attrs }">
+                        <span
+                          v-bind="attrs"
+                          v-on="on"
+                        >
+                          Simpan
+                        </span>
+                      </template>
+                      <span class="text-caption">(Ctrl + S)</span>
+                    </v-tooltip>
+                  </v-list-item-title>
+                </v-list-item>
+              </v-list>
+              <v-list class="cursor-pointer" v-if="isAllowPayment()">
+                <v-list-item
+                  v-shortkey="['ctrl', 'alt', 'r']"
+                  @click="payment"
+                  :disabled="!allowInsertCashBank"
+                >
+                  <v-list-item-title>
+                    <v-tooltip bottom>
+                      <template v-slot:activator="{ on, attrs }">
+                        <span
+                          v-bind="attrs"
+                          v-on="on"
+                        >
+                          Pembayaran
+                        </span>
+                      </template>
+                      <span class="text-caption">(Ctrl + Alt + R)</span>
+                    </v-tooltip>
+                  </v-list-item-title>
+                </v-list-item>
+              </v-list>
+              <v-list class="cursor-pointer" v-if="isAllowRetur()">
+                <v-list-item
+                  v-shortkey="['ctrl', 'alt', 'r']"
+                  @click="retur"
+                  :disabled="!allowInsertCashBank"
+                >
+                  <v-list-item-title>
+                    <v-tooltip bottom>
+                      <template v-slot:activator="{ on, attrs }">
+                        <span
+                          v-bind="attrs"
+                          v-on="on"
+                        >
+                          Penarikan
+                        </span>
+                      </template>
+                      <span class="text-caption">(Ctrl + Alt + R)</span>
+                    </v-tooltip>
+                  </v-list-item-title>
+                </v-list-item>
+              </v-list>
+            </v-menu>
+            <v-divider vertical></v-divider>
+          </v-toolbar-items>
+        </v-toolbar>
+
+        <v-card-text class="px-2">
+          <v-form
+            ref="form"
+            v-model="valid"
+          >
+            <v-row dense>
+              <v-col cols="12" md="4">
+                <v-card>
+                  <v-card-title>Umum</v-card-title>
+
+                  <v-card-text>
+                    <v-row no-gutters>
+                      <v-col cols="12" md="6">
+                        <v-text-field
+                          ref="code"
+                          v-model.trim="data.code"
+                          label="Kode"
+                          class="mt-0"
+                          readonly
+                        ></v-text-field>
+                      </v-col>
+                      <v-col cols="12" md="6" class="pl-md-1">
+                        <v-menu
+                          v-model="menu.date"
+                          :close-on-content-click="false"
+                          :disabled="data.srcTrans === 2 || !auth.allowChangeDate"
+                          transition="scale-transition"
+                          min-width="290px"
+                          offset-y
+                        >
+                          <template v-slot:activator="{ on, attrs }">
+                            <v-text-field
+                              v-bind="attrs"
+                              v-on="on"
+                              :rules="rules.required"
+                              :value="formatDate"
+                              label="Tanggal"
+                              class="mt-0"
+                              readonly
+                              required
+                            ></v-text-field>
+                          </template>
+                          <v-date-picker
+                            v-model="data.date"
+                            :min="dataStartDate"
+                            no-title
+                            scrollable
+                            @change="menu.date = false"
+                          ></v-date-picker>
+                        </v-menu>
+                      </v-col>
+                    </v-row>
+
+                    <v-row no-gutters>
+                      <v-col cols="12" md="6">
+                        <v-autocomplete
+                          v-model="data.srcTrans"
+                          :items="sources"
+                          :rules="rules.required"
+                          label="Sumber Transaksi"
+                          item-text="name"
+                          item-value="id"
+                          class="mt-0"
+                          readonly
+                          required
+                        ></v-autocomplete>
+                      </v-col>
+                      <v-col cols="12" md="6" class="pl-md-1">
+                        <v-text-field
+                          v-model.trim="data.transCode"
+                          label="Kode Transaksi Sumber"
+                          class="mt-0"
+                          readonly
+                        ></v-text-field>
+                      </v-col>
+                    </v-row>
+
+                    <v-row no-gutters>
+                      <v-col cols="12" md="6">
+                        <v-currency-field
+                          v-model="data.amount"
+                          label="Nilai"
+                          class="text-right mt-0"
+                          :readonly="data.code !== null && data.srcTrans === 2"
+                          @keyup="amountChange"
+                          @keypress="amountChange"
+                          @keydown="amountChange"
+                        ></v-currency-field>
+                      </v-col>
+                      <v-col cols="12" md="6" class="pl-md-1">
+                        <v-currency-field
+                          v-model="data.used"
+                          label="Digunakan"
+                          class="text-right mt-0"
+                          readonly
+                        ></v-currency-field>
+                      </v-col>
+                    </v-row>
+
+                    <v-row no-gutters>
+                      <v-col cols="12">
+                        <v-currency-field
+                          v-model="data.outstanding"
+                          label="Saldo"
+                          class="text-right mt-0"
+                          readonly
+                        ></v-currency-field>
+                      </v-col>
+                    </v-row>
+                  </v-card-text>
+                </v-card>
+              </v-col>
+
+              <v-col cols="12" md="8">
+                <v-card>
+                  <v-tabs v-model="tab.sup">
+                    <v-tab key="sup">Pemasok</v-tab>
+                    <v-tab key="notes">Catatan</v-tab>
+                  </v-tabs>
+
+                  <v-tabs-items v-model="tab.sup" class="pa-2">
+                    <v-tab-item
+                      key="sup"
+                      transition="false"
+                    >
+                      <v-row no-gutters>
+                        <v-col cols="3">
+                          <v-autocomplete
+                            v-model="data.supCode"
+                            :items="suppliers"
+                            :item-text="item => `${item.code} - ${item.initial}`"
+                            :readonly="data.srcTrans === 2"
+                            :rules="rules.required"
+                            label="Kode"
+                            item-value="code"
+                            class="mt-0"
+                            required
+                            @change="supCodeChange"
+                          ></v-autocomplete>
+                        </v-col>
+                        <v-col cols="9" class="pl-1">
+                          <v-text-field
+                            v-model="data.supName"
+                            label="Nama"
+                            class="mt-0"
+                            readonly
+                          ></v-text-field>
+                        </v-col>
+                      </v-row>
+
+                      <v-row no-gutters>
+                        <v-col cols="12">
+                          <v-text-field
+                            v-model.trim="data.supAddr"
+                            label="Alamat"
+                            class="mt-0"
+                            readonly
+                          ></v-text-field>
+                        </v-col>
+                      </v-row>
+
+                      <v-row no-gutters>
+                        <v-col cols="6">
+                          <v-text-field
+                            v-model="data.supPhone"
+                            label="Telepon"
+                            class="mt-0"
+                            readonly
+                          ></v-text-field>
+                        </v-col>
+                        <v-col cols="6" class="pl-1">
+                          <v-text-field
+                            v-model="data.supFax"
+                            label="Fax"
+                            class="mt-0"
+                            readonly
+                          ></v-text-field>
+                        </v-col>
+                      </v-row>
+                    </v-tab-item>
+
+                    <v-tab-item
+                      key="notes"
+                      transition="false"
+                    >
+                      <v-textarea
+                        v-model="data.notes"
+                        :readonly="data.srcTrans === 2"
+                        :rules="rules.max256chars"
+                        label="Catatan"
+                        counter="256"
+                        class="mt-0"
+                        rows="4"
+                      ></v-textarea>
+                    </v-tab-item>
+                  </v-tabs-items>
+                </v-card>
+              </v-col>
+            </v-row>
+
+            <v-row dense>
+              <v-col cols="12">
+                <v-card>
+                  <v-tabs v-model="tab.related">
+                    <v-tab key="related-trans">Transaksi Terkait</v-tab>
+
+                    <v-tab-item
+                      key="related-trans"
+                      transition="false"
+                    >
+                      <v-data-table
+                        :headers="gridRelated.columns"
+                        :items="gridRelated.data"
+                        :items-per-page="-1"
+                        height="300"
+                        class="elevation-1"
+                        dense
+                        disable-sort
+                        fixed-header
+                        hide-default-footer
+                      >
+                        <template v-slot:[`item.date`]="{ item }">
+                          {{ item.date | formatDate('dd-MMM-yyyy') }}
+                        </template>
+                        <template v-slot:[`item.total`]="{ item }">
+                          {{ item.total | formatCurrency }}
+                        </template>
+                      </v-data-table>
+                    </v-tab-item>
+                  </v-tabs>
+                </v-card>
+              </v-col>
+            </v-row>
+          </v-form>
+        </v-card-text>
+      </v-card>
+    </v-dialog>
+    <confirm ref="confirm"></confirm>
+    <memo-to-cashbank ref="cashBank" :memo="data" source="debit-memo" :transactionType="transactionType" @closeParent="close"></memo-to-cashbank>
+
+  </div>
+</template>
+
+<script>
+import { mapState } from 'vuex'
+import { format, parseISO } from 'date-fns'
+
+import api from '@/services/axios.service'
+import auth from '@/services/authorization.service'
+
+import Confirm from '@/components/dialog/Confirm'
+
+import MemoToCashbank from '@/components/dialog/finance/MemoToCashbank'
+import AdvancedSearch from '@/components/common/AdvancedSearch'
+import ExportExcel from '@/components/common/ExportExcel.vue'
+
+export default {
+  components:{
+    AdvancedSearch,
+    ExportExcel,
+    MemoToCashbank,
+    Confirm
+  },
+  data: () => ({
+    filterfields: [{
+      text: 'Kode', value: 'code', dataType: 'text'
+    }, {
+      text: 'Tanggal', value: 'date', dataType: 'datetime'
+    }, {
+      text: 'Pemasok', value: 'supName', dataType: 'text'
+    }, {
+      text: 'Sumber Transaksi', value: 'srcTrans', dataType: 'bit',
+      options: [{ 
+        text: 'Deposit',
+        value: 1
+      }, { 
+        text: 'Retur',
+        value: 2
+      }]
+    }, {
+      text: 'Kd. Transaksi Sumber', value: 'transCode', dataType: 'text'
+    }, {
+      text: 'Nilai', value: 'amount', align: 'right', dataType: 'text'
+    }, {
+      text: 'Digunakan', value: 'used', align: 'right', dataType: 'text'
+    }, {
+      text: 'Saldo', value: 'outstanding', dataType: 'text'
+    }, {
+      text: 'Status', value: 'mark', dataType: 'text'
+    }],
+    dialog: {
+      add: false
+    },
+    menu: {
+      date: false
+    },
+    tab: {
+      sup: null,
+      related: null
+    },
+    grid: {
+      columns: [
+        { value: 'action', sortable: false, divider: true, width: '90' },
+        { text: 'Kode', value: 'code', divider: true, width: '160', excelColWidth:'19' },
+        { text: 'Tanggal', value: 'date', align: 'right', divider: true, width: '120', excelColWidth:'15', isDateTime: true },
+        { text: 'Pemasok', value: 'supName', divider: true, width: '200', excelColWidth:'35' },
+        { text: 'Sumber Transaksi', value: 'srcTransName', divider: true, width: '100', excelColWidth:'19' },
+        { text: 'Kd. Transaksi Sumber', value: 'transCode', divider: true, width: '100', excelColWidth:'22' },
+        { text: 'Nilai', value: 'amount', align: 'right', divider: true, width: '120', excelColWidth:'15', isCurrency: true },
+        { text: 'Digunakan', value: 'used', align: 'right', divider: true, width: '120', excelColWidth:'15', isCurrency: true },
+        { text: 'Saldo', value: 'remaining', align: 'right', divider: true, width: '120', excelColWidth:'15', isCurrency: true },
+        { text: 'Status', value: 'mark', width: '50' }
+      ],
+      data: [],
+      options: {
+        sortBy: ['code'],
+        sortDesc: [true]
+      },
+      total: 0,
+      search: null
+    },
+    gridRelated: {
+      columns: [
+        { text: 'Kode Trans.', value: 'code', divider: true },
+        { text: 'Tgl. Trans.', value: 'date', align: 'right', divider: true },
+        { text: 'Nilai', value: 'total', align: 'right', divider: true }
+      ],
+      data: []
+    },
+    valid: false,
+    dataStartDate: null,
+    sources: [{ id: 1, name: 'Deposit' }, { id: 2, name: 'Retur' }],
+    data: {},
+    suppliers: [],
+    transactionType: '',
+    allowInsertCashBank: false
+  }),
+
+  created: function () {
+    this.getList()
+    this.getSystemParameter()
+    this.getSupplierLists()
+    auth.getAction(this.endpoint, this.menuId.debitMemo)
+      .then((response) => {
+        this.$store.commit('api/setAuth', response.data)
+      })
+
+    auth.getAction(this.endpoint, this.menuId.cashBank, [1])
+      .then((response) => {
+        this.allowInsertCashBank = response.data.some(x => x)
+      })
+
+    this.$store.commit('app/setFilterFields', this.filterfields)
+  },
+
+  mounted: function () {
+    setTimeout(() => {
+      this.$store.commit('app/setBreadcrumbs', [{
+        text: 'Pembelian'
+      }, {
+        text: 'Transaksi'
+      }, {
+        text: 'Nota Debit'
+      }])
+      this.$store.commit('app/setGridDefaultHeight', this.$el.clientHeight)
+    }, 0)
+  },
+  watch: {
+    'grid.options': {
+      handler() {
+        this.getList()
+      },
+      deep: true
+    }
+  },
+  computed: {
+    ...mapState({
+      gridDefOpts: state => state.app.grid,
+      rules: state => state.app.rules,
+      endpoint: state => state.api.endpoint,
+      companyName: state => state.api.companyName,
+      filter: state => state.app.filter,
+      auth: state => state.api.authorization,
+      menuId: state => state.api.menus
+    }),
+    theme() {
+      return this.$vuetify.theme.isDark ? 'dark' : 'light'
+    },
+    formatDate() {
+      return this.data.date ? format(parseISO(this.data.date), 'dd-MMM-yyyy') : ''
+    }
+  },
+
+  methods: {
+    reset(resetValidation = true) {
+      this.data = {
+        action: '',
+        code: null,
+        date: format(new Date(), 'yyyy-MM-dd'),
+        srcTrans: 1,
+        transCode: null,
+        supCode: null,
+        supName: null,
+        supAddr: null,
+        supPhone: null,
+        supFax: null,
+        amount: 0,
+        used: 0,
+        outstanding: 0
+      }
+      this.gridRelated.data = []
+      this.tab.sup = 0
+      this.tab.related = 0
+
+      // Reset form validation
+      if (resetValidation) {
+        setTimeout(() => {
+          this.$refs.form.resetValidation()
+        }, 0)
+      }
+    },
+    advancedSearch() {
+      this.grid.search = null
+      this.$store.commit('app/advSearch')
+      if (this.filter.isAdvancedSearch) {
+        this.$store.commit('app/addSearch')
+      }
+    },
+    search(vm) {
+      this.grid.search = vm.search
+      this.getList(vm.bindToForm, vm.filters)
+    },
+    getList(bindToForm = false, filters = []) {
+      const sorts = []
+
+      for (let i = 0; i < this.grid.options.sortBy.length; i++) {
+        sorts.push({
+          field: this.grid.options.sortBy[i],
+          direction: this.grid.options.sortDesc[i] ? 'desc' : 'asc'
+        })
+      }
+      api.getAll(this.endpoint.purchase.debitMemo, {
+        params: {
+          search: this.dialog.add ? null : this.grid.search,
+          skip: ((this.grid.options.page - 1) * this.grid.options.itemsPerPage) || 0,
+          take: this.grid.options.itemsPerPage || this.gridDefOpts.pageSize,
+          sorts: JSON.stringify(sorts),
+          filters: JSON.stringify(filters)
+        }
+      })
+        .then(response => {
+          this.grid.data = response.data.tableData
+          this.grid.total = response.data.rowCount
+          if (bindToForm) {
+            const item = this.grid.data.find(h => h.code === this.data.code)
+            if (item) {
+              this.edit(item)
+            } else {
+              api.getAll(this.endpoint.purchase.debitMemo, {
+                params: {
+                  search: this.dialog.add ? null : this.grid.search,
+                  skip: ((this.grid.options.page - 1) * this.grid.options.itemsPerPage) || 0,
+                  take: this.grid.options.itemsPerPage || this.gridDefOpts.pageSize,
+                  sorts: JSON.stringify(sorts),
+                  filters: JSON.stringify([{
+                    field: 'code',
+                    operator: 'eq',
+                    keyword: this.data.code
+                  }])
+                }
+              })
+                .then(response => {
+                  this.edit(response.data.tableData[0])
+                })
+            }
+          }
+        })
+    },
+    getSystemParameter() {
+      api.getAll(`${this.endpoint.systemManagement.parameter}/lists`, {
+        params: {
+          filters: JSON.stringify([{
+            field: 'code',
+            operator: 'eq',
+            keyword: 'DATA_START_DATE'
+          }])
+        }
+      })
+        .then(response => {
+          this.dataStartDate = response.data.tableData[0].value
+        })
+    },
+    getSupplierLists() {
+      api.getAll(`${this.endpoint.general.supplier.supplier}/lists`, {
+        params: {
+          sorts: JSON.stringify([{
+            field: 'initial',
+            direction: 'asc'
+          }])
+        }
+      })
+        .then(response => {
+          this.suppliers = response.data.tableData
+        })
+    },
+    supCodeChange() {
+      const supplier = this.suppliers.find(s => s.code === this.data.supCode)
+      if (supplier) {
+        this.data.supName = supplier.name
+        this.data.supAddr = supplier.address1
+        this.data.supPhone = supplier.phone
+        this.data.supFax = supplier.fax
+      }
+    },
+    add() {
+      if (this.dialog.add) return
+      this.dialog.add = true
+      this.reset(false)
+      this.data.action = 'add'
+
+      setTimeout(() => {
+
+        // Validate form first
+        this.$refs.form.validate()
+      }, 0)
+    },
+    edit(item) {
+      if (!item) return
+
+      this.dialog.add = true
+      this.reset()
+
+      this.data = {
+        ...item,
+        action: 'edit',
+        originalDate: item.date
+      }
+
+      // Get supplier details
+      this.bindSupData(this.data)
+      
+      // Calculate Outstanding
+      this.amountChange()
+
+      // Get related transaction details
+      api.getAll(`${this.endpoint.purchase.debitMemo}/related-trans`, {
+        params: { code: item.code }
+      })
+        .then(response => {
+          this.gridRelated.data = response.data.tableData
+        })
+
+      // Set focus to return code field
+      setTimeout(() => {
+        this.$refs.code.focus()
+      }, 0)
+    },
+    bindSupData(item) {
+      api.getOne(this.endpoint.general.supplier.supplier, item.supCode)
+        .then(response => {
+          if (response.data) {
+            item.supAddr = response.data.address1
+            item.supPhone = response.data.phone
+            item.supFax = response.data.fax
+          }
+        })
+    },
+    async exportExcel() {
+      this.exportExcel.export()
+    },
+    amountChange() {
+      this.data.outstanding = this.data.amount - this.data.used
+    },
+    close() {
+      this.dialog.add = false
+      this.getList()
+    },
+    async remove(item) {
+      if (
+        await this.$refs.confirm.open(
+          'Void?',
+          'Apakah anda yakin ingin membuat void data ini?')
+      ) {
+        api.delete(this.endpoint.purchase.debitMemo, item.code, {data: item})
+          .then(response => {
+            if (response.data.success) {
+              this.$store.dispatch('app/showSuccess', response.data.message)
+              this.getList()
+            }
+          })
+      }
+    },
+    async save(closeDialog) {
+      document.activeElement.blur()
+      if (!this.dialog.add) return
+      if (!this.$refs.form.validate()) {
+        this.$store.dispatch('app/showInfo', 'Mohon periksa kembali inputan yang wajib diisi atau yang terdapat kesalahan.')
+        return
+      }
+
+      const data = this.data
+      data.currCode = 'IDR'
+      let result = { success: false, message: '' }
+      if (data.action === 'add') {
+        const resp = await api.create(this.endpoint.purchase.debitMemo, data)
+        result = resp.data
+      } else if (data.action === 'edit') {
+        const resp = await api.update(this.endpoint.purchase.debitMemo, data.code, data)
+        result = resp.data
+      }
+
+      if (result.success) {
+        this.$store.dispatch('app/showSuccess', result.message)
+        if (closeDialog) {
+          this.dialog.add = false
+        } else {
+          this.data.code = result.data
+        }
+        this.getList(!closeDialog)
+      }
+    },
+    payment() {
+      this.transactionType = 'payment'
+      this.$refs.cashBank.open()
+    },
+    retur() {
+      this.transactionType = 'retur'
+      this.$refs.cashBank.open()
+    },
+    isAllowPayment() {
+      return this.data.code !== null && this.data.mark === 'PP' && this.data.srcTrans === 1
+    },
+    isAllowRetur() {
+      return this.data.code !== null && this.data.mark === 'A' && this.data.outstanding > 0
+    }
+  }
+}
+</script>

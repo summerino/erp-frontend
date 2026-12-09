@@ -1,0 +1,51 @@
+{
+  "name": "demo-erp",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "serve": "vue-cli-service serve",
+    "build": "vue-cli-service build",
+    "lint": "vue-cli-service lint",
+    "dev": "vue-cli-service serve"
+  },
+  "dependencies": {
+    "@boldreports/javascript-reporting-controls": "^6.1.36",
+    "animate.css": "^4.1.1",
+    "axios": "^1.7.0",
+    "chart.js": "3.9.1",
+    "date-fns": "^2.30.0",
+    "exceljs": "^4.4.0",
+    "file-saver": "^2.0.5",
+    "lodash": "^4.17.21",
+    "v-currency-field": "^3.1.2",
+    "vue": "^2.7.16",
+    "vue-head": "^2.2.0",
+    "vue-i18n": "^8.28.2",
+    "vue-router": "^3.6.5",
+    "vue-shortkey": "^3.1.7",
+    "vue2-google-maps": "^0.10.7",
+    "vuetify": "^2.7.2",
+    "vuex": "^3.6.2"
+  },
+  "devDependencies": {
+    "@vue/cli-plugin-babel": "^4.5.19",
+    "@vue/cli-plugin-eslint": "^4.5.19",
+    "@vue/cli-service": "^4.5.19",
+    "babel-eslint": "^10.1.0",
+    "core-js": "^3.37.1",
+    "eslint": "^6.8.0",
+    "eslint-plugin-vue": "^9.26.0",
+    "sass": "^1.77.2",
+    "sass-loader": "^10.5.2",
+    "vue-cli-plugin-vuetify": "^2.5.8",
+    "vuetify-loader": "^1.9.2"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ],
+  "resolutions": {
+    "prosemirror-model": "1.9.1"
+  }
+}
