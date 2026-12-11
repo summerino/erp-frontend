@@ -42,7 +42,8 @@ export default {
 
   methods: {
     show(link) {
-      this.link = `${process.env.VUE_APP_API_BASE_URL}/${link}`
+      // Photos are uploaded through the phone-app API and stored on its disk.
+      this.link = `${process.env.VUE_APP_MOBILE_API_BASE_URL || process.env.VUE_APP_API_BASE_URL}/${link}`
       this.dialog = true
     },
     close() {
